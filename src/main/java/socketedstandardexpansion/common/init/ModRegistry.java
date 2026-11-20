@@ -76,5 +76,6 @@ public class ModRegistry {
         SocketedUtil.registerCondition(TimeOfDayCondition.TYPE_NAME, TimeOfDayCondition.class, SocketedStandardExpansion.MODID);
         SocketedUtil.registerCondition(MoonPhaseCondition.TYPE_NAME, MoonPhaseCondition.class, SocketedStandardExpansion.MODID);
         SocketedUtil.registerCondition(DimensionCondition.TYPE_NAME, DimensionCondition.class, SocketedStandardExpansion.MODID);
+        SocketedUtil.registerCondition(PetCondition.TYPE_NAME, PetCondition.class, SocketedStandardExpansion.MODID);
     }
 }
