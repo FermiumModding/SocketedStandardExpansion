@@ -636,16 +636,16 @@ public abstract class DefaultJsonConfig {
 
         registerDefaultGemType("ghasttear", new GemType("socketed.tooltip.default.ghasttear", 3, TextFormatting.WHITE,
                 Collections.singletonList(new MultiEffectGemEffect(
-                        SocketedSlotTypes.CHEST, PASSIVEFAST, ONLYSELF,
+                        SocketedSlotTypes.CHEST, new PassiveActivator(null, 50), ONLYSELF,
                         Arrays.asList(
                                 new PotionGemEffect(
                                         SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                                        MobEffects.REGENERATION.getRegistryName().toString(), 0, 50,
+                                        MobEffects.REGENERATION.getRegistryName().toString(), 0, 51,
                                         "socketed.tooltip.default.ghasttear.desc.1"
                                 ),
                                 new PotionGemEffect(
                                         SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                                        MobEffects.HEALTH_BOOST.getRegistryName().toString(), 0, 50,
+                                        MobEffects.HEALTH_BOOST.getRegistryName().toString(), 0, 51,
                                         "socketed.tooltip.default.ghasttear.desc.2"
                                 )
                         ),
@@ -913,9 +913,9 @@ public abstract class DefaultJsonConfig {
             Arrays.asList(
                 new PotionGemEffect(
                     SocketedSlotTypes.HEAD,
-                    new PassiveActivator(new DimensionCondition(1, null), 39),
+                    new PassiveActivator(new DimensionCondition(1, null), 50),
                     ONLYSELF,
-                    MobEffects.REGENERATION.getRegistryName().toString(), 0, 50,
+                    MobEffects.REGENERATION.getRegistryName().toString(), 0, 51,
                     "socketed.tooltip.default.draconic.desc.1"
                 ),
                 new DamageGemEffect(
