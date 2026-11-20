@@ -8,6 +8,8 @@ socketed.tooltip.activator.blocking=Blocking
 socketed.tooltip.activator.fall=Falling %s+ Blocks
 socketed.tooltip.activator.jump=Jump
 socketed.tooltip.activator.environmentaldamage=Environmental Damage
+socketed.tooltip.activator.criticalhit=Critical Hit
+socketed.tooltip.activator.criticalhit.any=Melee Attack
 
 socketed.tooltip.effect.bypassiframe=Bypass IFrame
 socketed.tooltip.effect.explosion=Explosion
@@ -34,6 +36,10 @@ socketed.tooltip.effect.launch=Launch
 socketed.tooltip.effect.bonusdrops=+%d Bonus Drops
 socketed.tooltip.effect.damage=Deal %s Damage
 socketed.tooltip.effect.plusenchantment=+%d %s
+socketed.tooltip.effect.criticalmodifier.add=%s Critical Damage Multiplier
+socketed.tooltip.effect.criticalmodifier.multiply=x%s Critical Damage Multiplier
+socketed.tooltip.effect.criticalmodifier.force=Guaranteed Critical Hit
+socketed.tooltip.effect.criticalmodifier.deny=No Critical Hit
 
 # Tier 0
 
