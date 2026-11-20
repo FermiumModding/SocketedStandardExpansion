@@ -37,6 +37,7 @@ public class ModRegistry {
         SocketedUtil.registerEffectType(BonusDropsGemEffect.TYPE_NAME, BonusDropsGemEffect.class, SocketedStandardExpansion.MODID);
         SocketedUtil.registerEffectType(DamageGemEffect.TYPE_NAME, DamageGemEffect.class, SocketedStandardExpansion.MODID);
         SocketedUtil.registerEffectType(CriticalModifierGemEffect.TYPE_NAME, CriticalModifierGemEffect.class, SocketedStandardExpansion.MODID);
+        SocketedUtil.registerEffectType(FishingLootGemEffect.TYPE_NAME, FishingLootGemEffect.class, SocketedStandardExpansion.MODID);
     }
 
     private static void registerActivators() {
@@ -49,6 +50,7 @@ public class ModRegistry {
         SocketedUtil.registerActivator(JumpActivator.TYPE_NAME, JumpActivator.class, SocketedStandardExpansion.MODID);
         SocketedUtil.registerActivator(EnvironmentalDamageActivator.TYPE_NAME, EnvironmentalDamageActivator.class, SocketedStandardExpansion.MODID);
         SocketedUtil.registerActivator(CriticalHitActivator.TYPE_NAME, CriticalHitActivator.class, SocketedStandardExpansion.MODID);
+        SocketedUtil.registerActivator(FishingActivator.TYPE_NAME, FishingActivator.class, SocketedStandardExpansion.MODID);
     }
 
     private static void registerTargets() {
