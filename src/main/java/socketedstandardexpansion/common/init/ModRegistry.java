@@ -6,6 +6,7 @@ import socketedstandardexpansion.common.socket.gem.effect.PlusEnchantmentGemEffe
 import socketedstandardexpansion.common.socket.gem.effect.activatable.*;
 import socketedstandardexpansion.common.socket.gem.effect.activatable.activator.*;
 import socketedstandardexpansion.common.socket.gem.effect.activatable.condition.*;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.target.*;
 
 public class ModRegistry {
 
@@ -54,7 +55,7 @@ public class ModRegistry {
     }
 
     private static void registerTargets() {
-
+        SocketedUtil.registerTarget(MountTarget.TYPE_NAME, MountTarget.class, SocketedStandardExpansion.MODID);
     }
 
     private static void registerConditions() {

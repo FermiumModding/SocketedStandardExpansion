@@ -43,6 +43,8 @@ socketed.tooltip.effect.criticalmodifier.force=Guaranteed Critical Hit
 socketed.tooltip.effect.criticalmodifier.deny=No Critical Hit
 socketed.tooltip.effect.fishingloot=+%d Fishing Loot Rolls
 
+socketed.tooltip.target.mount=Mount
+
 # Tier 0
 
 socketed.tooltip.default.poison_potato=Purple drank
