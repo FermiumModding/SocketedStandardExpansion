@@ -1,5 +1,6 @@
 package socketedstandardexpansion.common.config;
 
+import net.minecraft.potion.Potion;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.init.MobEffects;
@@ -28,6 +29,10 @@ import java.util.*;
 
 public abstract class DefaultJsonConfig {
 
+    private static String potionId(Potion potion) {
+        return Potion.REGISTRY.getNameForObject(potion).toString();
+    }
+
     private static void registerDefaultGemType(String name, GemType gemType) {
         SocketedUtil.registerDefaultGemType(name, gemType);
     }
@@ -51,7 +56,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("poison_potato", new GemType("socketed.tooltip.default.poison_potato", 0, TextFormatting.DARK_GREEN,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.HEAD, PASSIVEFAST, SELFAOE_NEAR_HITSELF,
-                        MobEffects.POISON.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.POISON), 0, 40,
                         "socketed.tooltip.default.poison_potato.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:poisonous_potato", 0 , false))));
@@ -59,7 +64,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("spider_eye", new GemType("socketed.tooltip.default.spider_eye", 0, TextFormatting.DARK_RED,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.CHEST, PASSIVEFAST, SELFAOE_NEAR_HITSELF,
-                        MobEffects.WEAKNESS.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.WEAKNESS), 0, 40,
                         "socketed.tooltip.default.spider_eye.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:spider_eye", 0 , false))));
@@ -67,7 +72,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("slimeball", new GemType("socketed.tooltip.default.slimeball", 0, TextFormatting.GREEN,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.LEGS, PASSIVEFAST, SELFAOE_NEAR_HITSELF,
-                        MobEffects.SLOWNESS.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.SLOWNESS), 0, 40,
                         "socketed.tooltip.default.slimeball.desc"
                 )),
                 Collections.singletonList(new OreFilter("slimeball"))));
@@ -75,7 +80,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("sugar", new GemType("socketed.tooltip.default.sugar", 0, TextFormatting.WHITE,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.FEET, PASSIVEFAST, SELFAOE_NEAR_HITSELF,
-                        MobEffects.SPEED.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.SPEED), 0, 40,
                         "socketed.tooltip.default.sugar.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:sugar", 0 , false))));
@@ -124,7 +129,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.HAND,
                         new AttackingActivator(new ChanceCondition(0.25F), true, AttackActivator.EventType.HURT),
                         ONLYOTHER,
-                        MobEffects.SLOWNESS.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.SLOWNESS), 0, 40,
                         "socketed.tooltip.default.snowball.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:snowball", 0, false))));
@@ -134,7 +139,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.CHEST,
                         new AttackedActivator(new ChanceCondition(0.2F), false, AttackActivator.EventType.HURT),
                         ONLYOTHER,
-                        MobEffects.BLINDNESS.getRegistryName().toString(), 0, 60,
+                        potionId(MobEffects.BLINDNESS), 0, 60,
                         "socketed.tooltip.default.ink_sac.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:dye", 0, true))));
@@ -174,7 +179,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("glowstone", new GemType("socketed.tooltip.default.glowstone", 1, TextFormatting.YELLOW,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.HEAD, PASSIVEFAST, SELFAOE_NEAR,
-                        MobEffects.GLOWING.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.GLOWING), 0, 40,
                         "socketed.tooltip.default.glowstone.desc"
                 )),
                 Collections.singletonList(new OreFilter("dustGlowstone"))));
@@ -183,7 +188,7 @@ public abstract class DefaultJsonConfig {
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.HEAD, PASSIVEFAST,
                         Collections.singletonList(new SelfAOETarget(null, 12)),
-                        MobEffects.GLOWING.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.GLOWING), 0, 40,
                         "socketed.tooltip.default.glowstone_block.desc"
                 )),
                 Collections.singletonList(new OreFilter("glowstone"))));
@@ -191,7 +196,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("redstone", new GemType("socketed.tooltip.default.redstone", 1, TextFormatting.RED,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.CHEST, PASSIVEFAST, ONLYSELF,
-                        MobEffects.HASTE.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.HASTE), 0, 40,
                         "socketed.tooltip.default.redstone.desc"
                 )),
                 Collections.singletonList(new OreFilter("blockRedstone"))));
@@ -202,7 +207,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.LEGS,
                         new AttackedActivator(new ChanceCondition(0.2F), false, AttackActivator.EventType.HURT),
                         Arrays.asList(new OtherTarget(null), new SelfAOETarget(null, 6)),
-                        MobEffects.SLOWNESS.getRegistryName().toString(), 0, 80,
+                        potionId(MobEffects.SLOWNESS), 0, 80,
                         "socketed.tooltip.default.cobweb.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:web", 0, false))));
@@ -210,7 +215,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("emerald", new GemType("socketed.tooltip.default.emerald", 1, TextFormatting.GREEN,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.BODY, PASSIVEFAST, ONLYSELF,
-                        MobEffects.LUCK.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.LUCK), 0, 40,
                         "socketed.tooltip.default.emerald.desc"
                 )),
                 Collections.singletonList(new OreFilter("gemEmerald"))));
@@ -224,7 +229,7 @@ public abstract class DefaultJsonConfig {
                                         new LightLevelCondition(7, ComparingCondition.ConditionComparisonType.LESS, true))),
                                 40),
                         ONLYSELF,
-                        MobEffects.NIGHT_VISION.getRegistryName().toString(), 0, 300,
+                        potionId(MobEffects.NIGHT_VISION), 0, 300,
                         "socketed.tooltip.default.gold_carrot.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:golden_carrot",0,false))));
@@ -298,7 +303,7 @@ public abstract class DefaultJsonConfig {
                                         ""
                                 ),
                                 new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                                        MobEffects.FIRE_RESISTANCE.getRegistryName().toString(), 0, 60,
+                                        potionId(MobEffects.FIRE_RESISTANCE), 0, 60,
                                         ""
                                 )
                         ),
@@ -334,7 +339,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.FEET,
                         new PassiveActivator(new BiomeTypeCondition("SNOWY"), 39),
                         ONLYSELF,
-                        MobEffects.SPEED.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.SPEED), 0, 40,
                         "socketed.tooltip.default.packed_ice.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:packed_ice", 0, false))));
@@ -354,7 +359,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.HAND,
                         new AttackingActivator(new DamageSourceCondition(false, true, ""), true, AttackActivator.EventType.HURT),
                         ONLYOTHER,
-                        MobEffects.GLOWING.getRegistryName().toString(), 0, 200,
+                        potionId(MobEffects.GLOWING), 0, 200,
                         "socketed.tooltip.default.spectral_arrow.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:spectral_arrow", 0, false))));
@@ -376,7 +381,7 @@ public abstract class DefaultJsonConfig {
                         new AttributeGemEffect(SocketedSlotTypes.FEET, SharedMonsterAttributes.LUCK.getName(), new RandomValueRange(1, false), 0),
                         new PotionGemEffect(
                                 SocketedSlotTypes.FEET, PASSIVEFAST, ONLYSELF,
-                                MobEffects.JUMP_BOOST.getRegistryName().toString(), 0, 40,
+                                potionId(MobEffects.JUMP_BOOST), 0, 40,
                                 "socketed.tooltip.default.rabbitfoot.desc"
                         ),
                         new PotionGemEffect(
@@ -387,7 +392,7 @@ public abstract class DefaultJsonConfig {
                                                 new TimeOfDayCondition(TimeOfDayCondition.TimePreset.NIGHT, null, null))),
                                         39),
                                 ONLYSELF,
-                                MobEffects.LUCK.getRegistryName().toString(), 0, 40,
+                                potionId(MobEffects.LUCK), 0, 40,
                                 "socketed.tooltip.default.rabbitfoot.desc.2"
                         )),
                 Collections.singletonList(new ItemFilter("minecraft:rabbit_foot", 0, false))));
@@ -397,7 +402,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.ALL,
                         new PassiveActivator(new ChanceCondition(0.2F), 200),
                         ONLYSELF,
-                        MobEffects.ABSORPTION.getRegistryName().toString(), 0, 200,
+                        potionId(MobEffects.ABSORPTION), 0, 200,
                         "socketed.tooltip.default.gapple.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:golden_apple", 0, true))));
@@ -405,7 +410,7 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("sponge", new GemType("socketed.tooltip.default.sponge", 2, TextFormatting.AQUA,
                 Collections.singletonList(new PotionGemEffect(
                         SocketedSlotTypes.HEAD, PASSIVEFAST, ONLYSELF,
-                        MobEffects.WATER_BREATHING.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.WATER_BREATHING), 0, 40,
                         "socketed.tooltip.default.sponge.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:sponge", 0, true))));
@@ -433,7 +438,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.BODY,
                         new AttackedActivator(new HealthPercentCondition(0.5F, ComparingCondition.ConditionComparisonType.LESS_EQUAL, true), false, AttackActivator.EventType.HURT),
                         OTHER_AND_SELFAOE_NEAR,
-                        MobEffects.WITHER.getRegistryName().toString(), 0, 100,
+                        potionId(MobEffects.WITHER), 0, 100,
                         "socketed.tooltip.default.witherskull.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:skull", 1, true))));
@@ -443,7 +448,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.BODY,
                         new AttackedActivator(new HealthPercentCondition(0.5F, ComparingCondition.ConditionComparisonType.LESS_EQUAL, true), false, AttackActivator.EventType.HURT),
                         OTHER_AND_SELFAOE_NEAR,
-                        MobEffects.POISON.getRegistryName().toString(), 0, 100,
+                        potionId(MobEffects.POISON), 0, 100,
                         "socketed.tooltip.default.pufferfish.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:fish", 3, true))));
@@ -453,7 +458,7 @@ public abstract class DefaultJsonConfig {
                         SocketedSlotTypes.BODY,
                         new AttackedActivator(new HealthPercentCondition(0.5F, ComparingCondition.ConditionComparisonType.LESS_EQUAL, true), false, AttackActivator.EventType.HURT),
                         OTHER_AND_SELFAOE_NEAR,
-                        MobEffects.BLINDNESS.getRegistryName().toString(), 0, 100,
+                        potionId(MobEffects.BLINDNESS), 0, 100,
                         "socketed.tooltip.default.sealantern.desc"
                 )),
                 Collections.singletonList(new ItemFilter("minecraft:sea_lantern", 0, false))));
@@ -468,7 +473,7 @@ public abstract class DefaultJsonConfig {
                                 SocketedSlotTypes.HAND,
                                 new AttackingActivator(new ChanceCondition(0.2F), true, AttackActivator.EventType.HURT),
                                 ONLYSELF,
-                                MobEffects.STRENGTH.getRegistryName().toString(), 0, 100,
+                                potionId(MobEffects.STRENGTH), 0, 100,
                                 "socketed.tooltip.default.obsidian.desc"
                         ),
                         new AttributeGemEffect(SocketedSlotTypes.BODY, SocketedAttributes.DURABILITY.getName(), new RandomValueRange(0.08F, false), 1)),
@@ -640,12 +645,12 @@ public abstract class DefaultJsonConfig {
                         Arrays.asList(
                                 new PotionGemEffect(
                                         SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                                        MobEffects.REGENERATION.getRegistryName().toString(), 0, 51,
+                                        potionId(MobEffects.REGENERATION), 0, 51,
                                         "socketed.tooltip.default.ghasttear.desc.1"
                                 ),
                                 new PotionGemEffect(
                                         SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                                        MobEffects.HEALTH_BOOST.getRegistryName().toString(), 0, 51,
+                                        potionId(MobEffects.HEALTH_BOOST), 0, 51,
                                         "socketed.tooltip.default.ghasttear.desc.2"
                                 )
                         ),
@@ -692,16 +697,16 @@ public abstract class DefaultJsonConfig {
         registerDefaultGemType("beacon", new GemType("socketed.tooltip.default.beacon", 3, TextFormatting.WHITE,
                 Arrays.asList(
                         new MultiEffectGemEffect(SocketedSlotTypes.HEAD, new PassiveActivator(new LightLevelCondition(15, ComparingCondition.ConditionComparisonType.EQUAL, true), 9), Collections.singletonList(new SelfTarget(null)), Arrays.asList(
-                                new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, Collections.singletonList(new SelfAOETarget(null, 32)), MobEffects.INVISIBILITY.getRegistryName().toString(), 0, 10,
+                                new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, Collections.singletonList(new SelfAOETarget(null, 32)), potionId(MobEffects.INVISIBILITY), 0, 10,
                                         ""
                                 ),
-                                new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, Collections.singletonList(new SelfAOETarget(null, 32)), MobEffects.GLOWING.getRegistryName().toString(), 0, 10,
+                                new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, Collections.singletonList(new SelfAOETarget(null, 32)), potionId(MobEffects.GLOWING), 0, 10,
                                         ""
                                 )
                         ),
                                 "socketed.tooltip.default.beacon.desc.1"
                         ),
-                        new PotionGemEffect(SocketedSlotTypes.HEAD, new PassiveActivator(new LightLevelCondition(7, ComparingCondition.ConditionComparisonType.LESS_EQUAL, true), 9), ONLYSELF, MobEffects.INVISIBILITY.getRegistryName().toString(), 0, 10,
+                        new PotionGemEffect(SocketedSlotTypes.HEAD, new PassiveActivator(new LightLevelCondition(7, ComparingCondition.ConditionComparisonType.LESS_EQUAL, true), 9), ONLYSELF, potionId(MobEffects.INVISIBILITY), 0, 10,
                                 "socketed.tooltip.default.beacon.desc.2"
                         )
                 ),
@@ -713,14 +718,14 @@ public abstract class DefaultJsonConfig {
                             SocketedSlotTypes.ALL,
                             new PassiveActivator(null, 400),
                             ONLYSELF,
-                            MobEffects.ABSORPTION.getRegistryName().toString(), 1, 200,
+                            potionId(MobEffects.ABSORPTION), 1, 200,
                                 "socketed.tooltip.default.godapple.desc.1"
                         ),
                         new PotionGemEffect(
                             SocketedSlotTypes.ALL,
                             new PassiveActivator(new HealthPercentCondition(0.25F, ComparingCondition.ConditionComparisonType.LESS_EQUAL, true), 400),
                             ONLYSELF,
-                            MobEffects.FIRE_RESISTANCE.getRegistryName().toString(), 0, 400,
+                            potionId(MobEffects.FIRE_RESISTANCE), 0, 400,
                                 "socketed.tooltip.default.godapple.desc.2"
                         )),
                 Collections.singletonList(new ItemFilter("minecraft:golden_apple", 1, true))));
@@ -732,7 +737,7 @@ public abstract class DefaultJsonConfig {
                                 SocketedSlotTypes.BODY,
                                 new AttackedActivator(null, false, AttackActivator.EventType.HURT),
                                 OTHERAOE_NEAR,
-                                MobEffects.WITHER.getRegistryName().toString(), 0, 200,
+                                potionId(MobEffects.WITHER), 0, 200,
                                 "socketed.tooltip.default.netherstar.desc"
                         ),
                         new AttributeGemEffect(SocketedSlotTypes.HAND, SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new RandomValueRange(5, false), 0)),
@@ -805,11 +810,11 @@ public abstract class DefaultJsonConfig {
                         ONLYSELF,
                         Arrays.asList(
                                 new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                                        MobEffects.STRENGTH.getRegistryName().toString(), 0, 40,
+                                        potionId(MobEffects.STRENGTH), 0, 40,
                                         ""
                                 ),
                                 new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                                        MobEffects.RESISTANCE.getRegistryName().toString(), 0, 40,
+                                        potionId(MobEffects.RESISTANCE), 0, 40,
                                         ""
                                 )
                         ),
@@ -829,17 +834,17 @@ public abstract class DefaultJsonConfig {
                 Arrays.asList(
                     new PotionGemEffect(
                         SocketedSlotTypes.ALL, MULTIACT, SELFAOE_NEAR,
-                        MobEffects.POISON.getRegistryName().toString(), 1, 200,
+                        potionId(MobEffects.POISON), 1, 200,
                         ""
                     ),
                     new PotionGemEffect(
                         SocketedSlotTypes.ALL, MULTIACT, SELFAOE_NEAR,
-                        MobEffects.WITHER.getRegistryName().toString(), 1, 200,
+                        potionId(MobEffects.WITHER), 1, 200,
                             ""
                     ),
                     new PotionGemEffect(
                         SocketedSlotTypes.ALL, MULTIACT,SELFAOE_NEAR,
-                        MobEffects.BLINDNESS.getRegistryName().toString(), 0, 200,
+                        potionId(MobEffects.BLINDNESS), 0, 200,
                             ""
                     )
                 ),
@@ -895,11 +900,11 @@ public abstract class DefaultJsonConfig {
                 ONLYSELF,
                 Arrays.asList(
                     new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                        MobEffects.HASTE.getRegistryName().toString(), 0, 40,
+                        potionId(MobEffects.HASTE), 0, 40,
                         ""
                     ),
                     new PotionGemEffect(SocketedSlotTypes.ALL, MULTIACT, ONLYSELF,
-                        MobEffects.NIGHT_VISION.getRegistryName().toString(), 0, 300,
+                        potionId(MobEffects.NIGHT_VISION), 0, 300,
                         ""
                     )
                 ),
@@ -915,7 +920,7 @@ public abstract class DefaultJsonConfig {
                     SocketedSlotTypes.HEAD,
                     new PassiveActivator(new DimensionCondition(1, null), 50),
                     ONLYSELF,
-                    MobEffects.REGENERATION.getRegistryName().toString(), 0, 51,
+                    potionId(MobEffects.REGENERATION), 0, 51,
                     "socketed.tooltip.default.draconic.desc.1"
                 ),
                 new DamageGemEffect(
@@ -956,7 +961,7 @@ public abstract class DefaultJsonConfig {
                 SocketedSlotTypes.BODY,
                 new PassiveActivator(new DimensionCondition(-1, null), 39),
                 ONLYSELF,
-                MobEffects.FIRE_RESISTANCE.getRegistryName().toString(), 0, 40,
+                potionId(MobEffects.FIRE_RESISTANCE), 0, 40,
                 "socketed.tooltip.default.fortress.desc"
             ))
         ));
@@ -1004,7 +1009,7 @@ public abstract class DefaultJsonConfig {
                 SocketedSlotTypes.HAND,
                 new AttackingActivator(null, true, AttackActivator.EventType.HURT),
                 ONLYOTHER,
-                MobEffects.WITHER.getRegistryName().toString(), 0, 60,
+                potionId(MobEffects.WITHER), 0, 60,
                 "socketed.tooltip.default.withering.desc"
             ))
         ));

@@ -1,5 +1,6 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
+import socketedstandardexpansion.platform.Services;
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
@@ -9,7 +10,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSourceIndirect;
-import net.minecraftforge.event.ForgeEventFactory;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
@@ -59,7 +59,7 @@ public class LightningGemEffect extends ActivatableGemEffect {
 				effectTarget.attackEntityFrom(new EntityDamageSourceIndirect(DamageSource.LIGHTNING_BOLT.getDamageType(), bolt, playerSource), this.damage);
 			}
 			if(this.setsFire) effectTarget.setFire(8);
-			if(this.naturalStrike && !effectTarget.isDead && effectTarget.getHealth() > 0.0F && !ForgeEventFactory.onEntityStruckByLightning(effectTarget, bolt)) {
+			if(this.naturalStrike && !effectTarget.isDead && effectTarget.getHealth() > 0.0F && !Services.PLATFORM.isLightningStrikeCancelled(effectTarget, bolt)) {
 				effectTarget.onStruckByLightning(bolt);
 			}
 		}

@@ -1,5 +1,6 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
+import socketedstandardexpansion.platform.Services;
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -18,7 +19,6 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.LootTable;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
@@ -77,7 +77,7 @@ public class BonusDropsGemEffect extends ActivatableGemEffect {
 		Block block = state.getBlock();
 		if(player.isCreative()) return;
 		if(block.hasTileEntity(state)) return;
-		if(!ForgeHooks.canHarvestBlock(block, player, world, pos)) return;
+		if(!Services.PLATFORM.canHarvestBlock(player, world, pos)) return;
 
 		ItemStack tool = player.getHeldItemMainhand();
 		boolean silkTouch = EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0 && block.canSilkHarvest(world, pos, state, player);

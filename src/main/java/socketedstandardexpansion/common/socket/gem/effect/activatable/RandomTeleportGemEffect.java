@@ -1,5 +1,7 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
+import socketedstandardexpansion.platform.Services;
+import net.minecraft.util.math.Vec3d;
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
@@ -9,8 +11,6 @@ import net.minecraft.init.SoundEvents;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
@@ -52,11 +52,11 @@ public class RandomTeleportGemEffect extends ActivatableGemEffect {
 			double y = MathHelper.clamp(startY + (effectTarget.getRNG().nextInt(2 * this.range) - this.range), 0.0D, world.getActualHeight() - 1);
 			double z = startZ + (effectTarget.getRNG().nextDouble() - 0.5D) * 2.0D * this.range;
 
-			EnderTeleportEvent event = new EnderTeleportEvent(effectTarget, x, y, z, 0.0F);
-			if(MinecraftForge.EVENT_BUS.post(event)) return;
+			Vec3d target = Services.PLATFORM.getEnderTeleportTarget(effectTarget, x, y, z);
+			if(target == null) return;
 
 			if(effectTarget.isRiding()) effectTarget.dismountRidingEntity();
-			if(effectTarget.attemptTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ())) {
+			if(effectTarget.attemptTeleport(target.x, target.y, target.z)) {
 				world.playSound(null, startX, startY, startZ, SoundEvents.ITEM_CHORUS_FRUIT_TELEPORT, effectTarget.getSoundCategory(), 1.0F, 1.0F);
 				effectTarget.playSound(SoundEvents.ITEM_CHORUS_FRUIT_TELEPORT, 1.0F, 1.0F);
 				return;
