@@ -6,6 +6,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
+import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -32,5 +34,15 @@ public class ForgePlatformHelper implements IPlatformHelper {
         EnderTeleportEvent event = new EnderTeleportEvent(entity, x, y, z, 0.0F);
         if(MinecraftForge.EVENT_BUS.post(event)) return null;
         return new Vec3d(event.getTargetX(), event.getTargetY(), event.getTargetZ());
+    }
+
+    @Override
+    public boolean isBiomeTypeValid(String biomeType) {
+        return BiomeDictionary.Type.getAll().stream().anyMatch(type -> type.getName().equals(biomeType));
+    }
+
+    @Override
+    public boolean biomeHasType(Biome biome, String biomeType) {
+        return BiomeDictionary.hasType(biome, BiomeDictionary.Type.getType(biomeType));
     }
 }

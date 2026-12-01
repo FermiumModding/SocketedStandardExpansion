@@ -4,10 +4,10 @@ import com.google.gson.annotations.SerializedName;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.biome.Biome;
-import net.minecraftforge.common.BiomeDictionary;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 import socketedstandardexpansion.SocketedStandardExpansionCommon;
+import socketedstandardexpansion.platform.Services;
 
 import javax.annotation.Nullable;
 
@@ -17,8 +17,6 @@ public class BiomeTypeCondition extends GenericCondition {
 	@SerializedName("Biome Type")
 	protected final String biomeTypeName;
 
-	private transient BiomeDictionary.Type biomeType;
-
 	public BiomeTypeCondition(String biomeTypeName) {
 		super();
 		this.biomeTypeName = biomeTypeName;
@@ -27,7 +25,7 @@ public class BiomeTypeCondition extends GenericCondition {
 	@Override
 	public boolean testCondition(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
 		Biome biome = effectTarget.world.getBiome(effectTarget.getPosition());
-		return BiomeDictionary.hasType(biome, this.biomeType);
+		return Services.PLATFORM.biomeHasType(biome, this.biomeTypeName);
 	}
 	
 	@Override
@@ -39,12 +37,9 @@ public class BiomeTypeCondition extends GenericCondition {
 	public boolean validate() {
 		if(this.biomeTypeName == null || this.biomeTypeName.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome type name null or empty");
 		else {
-			if(BiomeDictionary.Type.getAll().stream().noneMatch(type -> type.getName().equals(this.biomeTypeName)))
+			if(!Services.PLATFORM.isBiomeTypeValid(this.biomeTypeName))
 				SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome type does not exist");
-			else {
-				this.biomeType = BiomeDictionary.Type.getType(this.biomeTypeName);
-				return true;
-			}
+			else return true;
 		}
 		return false;
 	}
