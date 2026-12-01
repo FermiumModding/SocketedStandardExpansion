@@ -476,7 +476,7 @@ public abstract class DefaultJsonConfig {
                                 potionId(MobEffects.STRENGTH), 0, 100,
                                 "socketed.tooltip.default.obsidian.desc"
                         ),
-                        new AttributeGemEffect(SocketedSlotTypes.BODY, SocketedAttributes.DURABILITY.getName(), new RandomValueRange(0.08F, false), 1)),
+                        new AttributeGemEffect(SocketedSlotTypes.BODY, SocketedAttributes.durability().getName(), new RandomValueRange(0.08F, false), 1)),
                 Collections.singletonList(new OreFilter("obsidian"))));
 
         registerDefaultGemType("tnt", new GemType("socketed.tooltip.default.tnt", 2, TextFormatting.RED,
@@ -490,11 +490,11 @@ public abstract class DefaultJsonConfig {
                 Collections.singletonList(new ItemFilter("minecraft:tnt", 0, false))));
 
         registerDefaultGemType("quartz", new GemType("socketed.tooltip.default.quartz", 2, TextFormatting.WHITE,
-                Collections.singletonList(new AttributeGemEffect(SocketedSlotTypes.HAND, SocketedAttributes.XP.getName(), new RandomValueRange(0.1F, false), 1)),
+                Collections.singletonList(new AttributeGemEffect(SocketedSlotTypes.HAND, SocketedAttributes.experience().getName(), new RandomValueRange(0.1F, false), 1)),
                 Collections.singletonList(new OreFilter("gemQuartz"))));
 
         registerDefaultGemType("emeraldblock", new GemType("socketed.tooltip.default.emeraldblock", 2, TextFormatting.GREEN,
-                Collections.singletonList(new AttributeGemEffect(SocketedSlotTypes.HEAD, SocketedAttributes.TRADECOST.getName(), new RandomValueRange(-0.2F, false), 2)),
+                Collections.singletonList(new AttributeGemEffect(SocketedSlotTypes.HEAD, SocketedAttributes.tradeCost().getName(), new RandomValueRange(-0.2F, false), 2)),
                 Collections.singletonList(new OreFilter("blockEmerald"))));
 
         registerDefaultGemType("ender_pearl", new GemType("socketed.tooltip.default.ender_pearl", 2, TextFormatting.DARK_AQUA,
