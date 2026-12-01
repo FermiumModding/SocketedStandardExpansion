@@ -11,8 +11,8 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
-import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
+import socketed.api.common.effectscache.EffectsCacheHandler;
+import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.callback.CancelEventCallback;
@@ -47,7 +47,7 @@ public abstract class EntityLivingBaseMixin extends Entity {
 	)
 	private boolean socketedstandardexpansion_vanillaEntityLivingBase_checkTotemDeathProtection(boolean original, DamageSource source) {
 		if(!original && !source.canHarmInCreative() && ((EntityLivingBase)(Object)this) instanceof EntityPlayer && this.getHealth() <= 0.0F) {
-			ICapabilityEffectsCache cachedEffects = this.getCapability(CapabilityEffectsCacheHandler.CAP_EFFECTS_CACHE, null);
+			IEffectsCache cachedEffects = EffectsCacheHandler.get((EntityPlayer)(Object)this);
 			if(cachedEffects == null) return original;
 			
 			for(GenericGemEffect effect : cachedEffects.getActiveEffects()) {

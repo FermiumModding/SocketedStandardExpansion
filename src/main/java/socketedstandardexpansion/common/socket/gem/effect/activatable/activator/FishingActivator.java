@@ -7,8 +7,8 @@ import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
-import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
+import socketed.api.common.effectscache.EffectsCacheHandler;
+import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
@@ -51,7 +51,7 @@ public class FishingActivator extends GenericActivator {
 			EntityPlayer player = event.getEntityPlayer();
 			if(player == null || player.world.isRemote) return;
 
-			ICapabilityEffectsCache cachedEffects = player.getCapability(CapabilityEffectsCacheHandler.CAP_EFFECTS_CACHE, null);
+			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
 			if(cachedEffects == null) return;
 
 			GenericEventCallback<ItemFishedEvent> callback = new GenericEventCallback<>(event);

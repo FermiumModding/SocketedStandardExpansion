@@ -8,8 +8,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
-import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
-import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
+import socketed.api.common.effectscache.EffectsCacheHandler;
+import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
 import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
 import socketed.api.socket.gem.effect.GenericGemEffect;
@@ -85,7 +85,7 @@ public class BlockingActivator extends GenericActivator {
 		CancelEventCallback callback = new CancelEventCallback(false, source);
 
 		//Handle cached effects
-		ICapabilityEffectsCache cachedEffects = player.getCapability(CapabilityEffectsCacheHandler.CAP_EFFECTS_CACHE, null);
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
 		if(cachedEffects != null) {
 			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(BlockingActivator.class)) {
 				((BlockingActivator)effect.getActivator()).attemptBlockingActivation(effect, callback, player, attacker, false);

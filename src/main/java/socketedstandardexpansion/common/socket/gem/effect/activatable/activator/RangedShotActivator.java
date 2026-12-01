@@ -11,8 +11,8 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
-import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
+import socketed.api.common.effectscache.EffectsCacheHandler;
+import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
 import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
 import socketed.api.socket.gem.effect.GenericGemEffect;
@@ -101,7 +101,7 @@ public class RangedShotActivator extends GenericActivator {
 			GenericEventCallback<ArrowLooseEvent> callback = new GenericEventCallback<>(event);
 
 			//Handle cached effects
-			ICapabilityEffectsCache cachedEffects = player.getCapability(CapabilityEffectsCacheHandler.CAP_EFFECTS_CACHE, null);
+			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
 			if(cachedEffects != null) {
 				for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(RangedShotActivator.class)) {
 					((RangedShotActivator)effect.getActivator()).attemptRangedShotActivation(effect, callback, player, velocity, false);
