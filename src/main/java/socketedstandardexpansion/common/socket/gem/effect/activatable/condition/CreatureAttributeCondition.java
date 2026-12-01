@@ -14,20 +14,38 @@ public class CreatureAttributeCondition extends EntityPropertyCondition {
 
 	public static final String TYPE_NAME = "Creature Attribute";
 
+	//Separate from the vanilla type so that the config format does not depend on it
+	public enum CreatureAttribute {
+		UNDEFINED(EnumCreatureAttribute.UNDEFINED),
+		UNDEAD(EnumCreatureAttribute.UNDEAD),
+		ARTHROPOD(EnumCreatureAttribute.ARTHROPOD),
+		ILLAGER(EnumCreatureAttribute.ILLAGER);
+
+		private final EnumCreatureAttribute vanilla;
+
+		CreatureAttribute(EnumCreatureAttribute vanilla) {
+			this.vanilla = vanilla;
+		}
+
+		public boolean matches(EntityLivingBase entity) {
+			return entity.getCreatureAttribute() == this.vanilla;
+		}
+	}
+
 	/**
 	 * UNDEFINED, UNDEAD, ARTHROPOD, ILLAGER
 	 */
 	@SerializedName("Creature Attribute")
-	protected final EnumCreatureAttribute creatureAttribute;
+	protected final CreatureAttribute creatureAttribute;
 
-	public CreatureAttributeCondition(EnumCreatureAttribute creatureAttribute, boolean checkForPlayer) {
+	public CreatureAttributeCondition(CreatureAttribute creatureAttribute, boolean checkForPlayer) {
 		super(checkForPlayer);
 		this.creatureAttribute = creatureAttribute;
 	}
 
 	@Override
 	public boolean testCondition(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
-		return determineAffectedEntity(playerSource, effectTarget).getCreatureAttribute() == this.creatureAttribute;
+		return this.creatureAttribute.matches(determineAffectedEntity(playerSource, effectTarget));
 	}
 
 	@Override

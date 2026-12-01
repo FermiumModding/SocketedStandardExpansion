@@ -12,6 +12,7 @@ import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
 import socketedstandardexpansion.SocketedStandardExpansionCommon;
+import socketedstandardexpansion.platform.Services;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -38,7 +39,7 @@ public class DisableShieldGemEffect extends ActivatableGemEffect {
 		if(playerSource == null || effectTarget == null || playerSource.world.isRemote) return;
 		if(!effectTarget.isHandActive()) return;
 		ItemStack active = effectTarget.getActiveItemStack();
-		if(active.isEmpty() || !active.getItem().isShield(active, effectTarget)) return;
+		if(active.isEmpty() || !Services.PLATFORM.isShield(active, effectTarget)) return;
 
 		if(effectTarget instanceof EntityPlayer) {
 			((EntityPlayer)effectTarget).getCooldownTracker().setCooldown(active.getItem(), this.duration);

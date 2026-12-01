@@ -6,14 +6,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Enchantments;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -27,7 +24,6 @@ import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.B
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketed.api.util.SocketedUtil;
 import socketed.common.socket.gem.effect.activatable.activator.KillActivator;
 import socketed.common.socket.gem.effect.activatable.activator.MultiEffectActivator;
 import socketedstandardexpansion.SocketedStandardExpansionCommon;
@@ -68,26 +64,12 @@ public class BonusDropsGemEffect extends ActivatableGemEffect {
 	}
 
 	private void rollBlockDrops(EntityPlayer player, World world, BlockPos pos, IBlockState state) {
-		Block block = state.getBlock();
 		if(player.isCreative()) return;
-		if(block.hasTileEntity(state)) return;
-		if(!Services.PLATFORM.canHarvestBlock(player, world, pos)) return;
-
-		ItemStack tool = player.getHeldItemMainhand();
-		boolean silkTouch = EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0 && block.canSilkHarvest(world, pos, state, player);
-		int fortune = EnchantmentHelper.getEnchantmentLevel(Enchantments.FORTUNE, tool);
 
 		for(int i = 0; i < this.rolls; i++) {
-			if(silkTouch) {
-				ItemStack silkDrop = SocketedUtil.getStackForBlock(state);
-				if(!silkDrop.isEmpty()) Block.spawnAsEntity(world, pos, silkDrop);
-			}
-			else {
-				NonNullList<ItemStack> drops = NonNullList.create();
-				block.getDrops(drops, world, pos, state, fortune);
-				for(ItemStack drop : drops) {
-					if(!drop.isEmpty()) Block.spawnAsEntity(world, pos, drop);
-				}
+			List<ItemStack> drops = Services.PLATFORM.getBlockDrops(player, world, pos, state);
+			for(ItemStack drop : drops) {
+				if(!drop.isEmpty()) Block.spawnAsEntity(world, pos, drop);
 			}
 		}
 	}
