@@ -11,8 +11,8 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
-import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
-import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
+import socketed.api.common.socketable.SocketableHandler;
+import socketed.api.common.socketable.ISocketable;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
@@ -93,7 +93,7 @@ public class BlockBreakActivator extends GenericActivator {
 			//Handle direct activation effects from the tool breaking the block
 			ItemStack tool = player.getHeldItemMainhand();
 			if(tool.isEmpty()) return;
-			ICapabilitySocketable sockets = tool.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+			ISocketable sockets = SocketableHandler.get(tool);
 			if(sockets == null) return;
 
 			for(GenericGemEffect effect : sockets.getAllActiveEffects(SocketedSlotTypes.MAINHAND)) {

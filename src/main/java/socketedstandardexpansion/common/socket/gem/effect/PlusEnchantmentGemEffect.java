@@ -5,8 +5,8 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.ItemStack;
-import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
-import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
+import socketed.api.common.socketable.SocketableHandler;
+import socketed.api.common.socketable.ISocketable;
 import socketed.api.util.SocketedUtil;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.slot.ISlotType;
@@ -43,7 +43,7 @@ public class PlusEnchantmentGemEffect extends GenericGemEffect {
     
     public static int getModifiedLevel(Enchantment enchantment, int level, ItemStack stack) {
         if(level <= 0) return level;
-        ICapabilitySocketable sockets = stack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+        ISocketable sockets = SocketableHandler.get(stack);
         if(sockets == null) return level;
 
         int addedAmount = SocketedUtil.filterForEffectType(sockets.getAllPossibleEffects(), PlusEnchantmentGemEffect.class)

@@ -13,8 +13,8 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
-import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
-import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
+import socketed.api.common.socketable.SocketableHandler;
+import socketed.api.common.socketable.ISocketable;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
@@ -113,7 +113,7 @@ public class RangedShotActivator extends GenericActivator {
 			//Handle direct activation effects from the bow being shot
 			ItemStack bow = event.getBow();
 			if(bow.isEmpty()) return;
-			ICapabilitySocketable sockets = bow.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+			ISocketable sockets = SocketableHandler.get(bow);
 			if(sockets == null) return;
 
 			EnumHand hand = player.getActiveHand();

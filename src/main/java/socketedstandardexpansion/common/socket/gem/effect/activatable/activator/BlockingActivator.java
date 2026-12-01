@@ -10,8 +10,8 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
-import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
-import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
+import socketed.api.common.socketable.SocketableHandler;
+import socketed.api.common.socketable.ISocketable;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
@@ -96,7 +96,7 @@ public class BlockingActivator extends GenericActivator {
 		//Handle direct activation effects from the shield being used
 		ItemStack shield = player.getActiveItemStack();
 		if(shield.isEmpty()) return true;
-		ICapabilitySocketable sockets = shield.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+		ISocketable sockets = SocketableHandler.get(shield);
 		if(sockets == null) return true;
 
 		for(GenericGemEffect effect : sockets.getAllActiveEffects(player.getActiveHand() == EnumHand.OFF_HAND ? SocketedSlotTypes.OFFHAND : SocketedSlotTypes.MAINHAND)) {
