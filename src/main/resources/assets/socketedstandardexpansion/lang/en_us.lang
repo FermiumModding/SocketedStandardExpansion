@@ -14,8 +14,8 @@ socketed.tooltip.activator.fishing=Fishing
 
 socketed.tooltip.effect.bypassiframe=Bypass IFrame
 socketed.tooltip.effect.explosion=Explosion
-socketed.tooltip.effect.extraiframe=Extra IFrame %d
-socketed.tooltip.effect.ignite=Ignite %d
+socketed.tooltip.effect.extraiframe=Extra IFrame %s
+socketed.tooltip.effect.ignite=Ignite %s
 socketed.tooltip.effect.knockback=Knockback
 socketed.tooltip.effect.knockback.inverted=Pull
 socketed.tooltip.effect.removetarget=Remove Target
@@ -31,17 +31,17 @@ socketed.tooltip.effect.cleanse.beneficial=Dispel Beneficial Effects
 socketed.tooltip.effect.cleanse.all=Cleanse All Effects
 socketed.tooltip.effect.cleanse.potion=Cleanse %s
 socketed.tooltip.effect.disableshield=Disable Shield %ss
-socketed.tooltip.effect.randomteleport=Random Teleport %d
+socketed.tooltip.effect.randomteleport=Random Teleport %s
 socketed.tooltip.effect.lightning=Lightning %s
 socketed.tooltip.effect.launch=Launch
-socketed.tooltip.effect.bonusdrops=+%d Bonus Drops
+socketed.tooltip.effect.bonusdrops=+%s Bonus Drops
 socketed.tooltip.effect.damage=Deal %s Damage
-socketed.tooltip.effect.plusenchantment=+%d %s
+socketed.tooltip.effect.plusenchantment=+%s %s
 socketed.tooltip.effect.criticalmodifier.add=%s Critical Damage Multiplier
 socketed.tooltip.effect.criticalmodifier.multiply=x%s Critical Damage Multiplier
 socketed.tooltip.effect.criticalmodifier.force=Guaranteed Critical Hit
 socketed.tooltip.effect.criticalmodifier.deny=No Critical Hit
-socketed.tooltip.effect.fishingloot=+%d Fishing Loot Rolls
+socketed.tooltip.effect.fishingloot=+%s Fishing Loot Rolls
 
 socketed.tooltip.target.mount=Mount
 
