@@ -6,12 +6,9 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.fml.common.eventhandler.Event;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketed.api.socket.gem.effect.activatable.callback.DamageCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
@@ -53,19 +50,12 @@ public class DamageModifierGemEffect extends ActivatableGemEffect {
 	@Override
 	public void performEffect(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
 		if(playerSource == null || effectTarget == null || playerSource.world.isRemote) return;
-		if(!(callback instanceof GenericEventCallback)) return;
-		Event event = ((GenericEventCallback<?>)callback).getEvent();
-
-		if(event instanceof LivingHurtEvent) {
-			LivingHurtEvent hurtEvent = (LivingHurtEvent)event;
-			if(hurtEvent.getEntityLiving() != effectTarget) return;
-			hurtEvent.setAmount(this.modify(hurtEvent.getAmount()));
-		}
-		else if(event instanceof LivingDamageEvent) {
-			LivingDamageEvent damageEvent = (LivingDamageEvent)event;
-			if(damageEvent.getEntityLiving() != effectTarget) return;
-			damageEvent.setAmount(this.modify(damageEvent.getAmount()));
-		}
+		if(!(callback instanceof DamageCallback)) return;
+		DamageCallback damage = (DamageCallback)callback;
+		//Only hurt and damage amounts can be modified, not attacks
+		if(!damage.isAmountModifiable()) return;
+		if(damage.getTarget() != effectTarget) return;
+		damage.setAmount(this.modify(damage.getAmount()));
 	}
 
 	private float modify(float damage) {

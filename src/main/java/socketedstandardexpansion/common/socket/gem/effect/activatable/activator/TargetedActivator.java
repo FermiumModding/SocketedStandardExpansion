@@ -4,9 +4,6 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
@@ -46,31 +43,22 @@ public class TargetedActivator extends GenericActivator {
 		return TYPE_NAME;
 	}
 	
-	@Mod.EventBusSubscriber
-	public static class EventHandler {
-		
-		/**
-		 * Event handling for TargetedActivators
-		 */
-		@SubscribeEvent
-		public static void onPlayerTargeted(LivingSetAttackTargetEvent event) {
-			if(!(event.getTarget() instanceof EntityPlayer)) return;
-			if(event.getTarget().world.isRemote) return;
-			EntityPlayer player = (EntityPlayer)event.getTarget();
-			if(event.getEntityLiving() == null) return;
-			EntityLivingBase attacker = event.getEntityLiving();
+	/**
+	 * Handling for TargetedActivators, called when a mob sets a player as its attack target
+	 */
+	public static void handleTargeted(EntityPlayer player, EntityLivingBase attacker) {
+		if(player.world.isRemote) return;
+		if(attacker == null) return;
+		//No interference if the player is the revenge target
+		if(attacker.getRevengeTarget() == player) return;
+		//Copied from LevelUp/RLTweaker, probably for an edge case idk
+		if(attacker.getRevengeTimer() == attacker.ticksExisted) return;
 
-			//No interference if the player is the revenge target
-			if(attacker.getRevengeTarget() == player) return;
-			//Copied from LevelUp/RLTweaker, probably for an edge case idk
-			if(attacker.getRevengeTimer() == attacker.ticksExisted) return;
-			
-			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
-			if(cachedEffects == null) return;
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
+		if(cachedEffects == null) return;
 
-			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(TargetedActivator.class)) {
-				((TargetedActivator)effect.getActivator()).attemptTargetedActivation(effect, player, attacker);
-			}
+		for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(TargetedActivator.class)) {
+			((TargetedActivator)effect.getActivator()).attemptTargetedActivation(effect, player, attacker);
 		}
 	}
 }

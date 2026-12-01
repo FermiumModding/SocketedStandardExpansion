@@ -4,9 +4,7 @@ import com.google.gson.annotations.SerializedName;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.world.BlockEvent;
-import net.minecraftforge.fml.common.eventhandler.Event;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.BlockBreakCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 import socketed.api.socket.gem.filter.GenericFilter;
@@ -31,11 +29,9 @@ public class BlockCondition extends GenericCondition {
 
 	@Override
 	public boolean testCondition(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
-		if(!(callback instanceof GenericEventCallback)) return false;
-		Event event = ((GenericEventCallback<?>)callback).getEvent();
-		if(!(event instanceof BlockEvent)) return false;
+		if(!(callback instanceof BlockBreakCallback)) return false;
 
-		ItemStack stack = SocketedUtil.getStackForBlock(((BlockEvent)event).getState());
+		ItemStack stack = SocketedUtil.getStackForBlock(((BlockBreakCallback)callback).getState());
 		if(stack.isEmpty()) return false;
 		for(GenericFilter filter : this.filters) {
 			if(filter.matches(stack)) return true;

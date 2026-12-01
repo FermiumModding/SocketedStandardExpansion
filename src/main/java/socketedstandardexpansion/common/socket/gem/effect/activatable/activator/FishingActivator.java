@@ -3,15 +3,11 @@ package socketedstandardexpansion.common.socket.gem.effect.activatable.activator
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.event.entity.player.ItemFishedEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.FishingCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 
 import javax.annotation.Nullable;
@@ -24,7 +20,7 @@ public class FishingActivator extends GenericActivator {
 		super(condition);
 	}
 
-	protected void attemptFishingActivation(ActivatableGemEffect effect, GenericEventCallback<ItemFishedEvent> callback, EntityPlayer player) {
+	protected void attemptFishingActivation(ActivatableGemEffect effect, FishingCallback callback, EntityPlayer player) {
 		if(this.testCondition(callback, player, player))
 			effect.affectTargets(callback, player, player);
 	}
@@ -39,25 +35,19 @@ public class FishingActivator extends GenericActivator {
 		return TYPE_NAME;
 	}
 
-	@Mod.EventBusSubscriber
-	public static class EventHandler {
+	/**
+	 * Handling for FishingActivators, called when fishing up loot, not when pulling in entities
+	 */
+	public static void handleItemFished(FishingCallback callback) {
+		if(callback.isCancelled()) return;
+		EntityPlayer player = callback.getAngler();
+		if(player == null || player.world.isRemote) return;
 
-		/**
-		 * Event handling for FishingActivators, only fires when fishing up loot, not when pulling in entities
-		 */
-		@SubscribeEvent(priority = EventPriority.LOW)
-		public static void onItemFished(ItemFishedEvent event) {
-			if(event.isCanceled()) return;
-			EntityPlayer player = event.getEntityPlayer();
-			if(player == null || player.world.isRemote) return;
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
+		if(cachedEffects == null) return;
 
-			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
-			if(cachedEffects == null) return;
-
-			GenericEventCallback<ItemFishedEvent> callback = new GenericEventCallback<>(event);
-			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(FishingActivator.class)) {
-				((FishingActivator) effect.getActivator()).attemptFishingActivation(effect, callback, player);
-			}
+		for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(FishingActivator.class)) {
+			((FishingActivator) effect.getActivator()).attemptFishingActivation(effect, callback, player);
 		}
 	}
 }

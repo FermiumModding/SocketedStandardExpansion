@@ -6,12 +6,9 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.fml.common.eventhandler.Event;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketed.api.socket.gem.effect.activatable.callback.DamageCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
@@ -50,16 +47,11 @@ public class HealGemEffect extends ActivatableGemEffect {
 		if(playerSource == null || effectTarget == null || playerSource.world.isRemote) return;
 
 		float healAmount = this.amount;
-		if(this.damagePercent > 0 && callback instanceof GenericEventCallback) {
-			healAmount += getEventDamage(((GenericEventCallback<?>)callback).getEvent()) * this.damagePercent;
+		if(this.damagePercent > 0 && callback instanceof DamageCallback && ((DamageCallback)callback).isAmountModifiable()) {
+			//Only hurt and damage amounts are used, not attacks
+			healAmount += ((DamageCallback)callback).getAmount() * this.damagePercent;
 		}
 		if(healAmount > 0) effectTarget.heal(healAmount);
-	}
-
-	private static float getEventDamage(Event event) {
-		if(event instanceof LivingHurtEvent) return ((LivingHurtEvent)event).getAmount();
-		if(event instanceof LivingDamageEvent) return ((LivingDamageEvent)event).getAmount();
-		return 0.0F;
 	}
 
 	@Override

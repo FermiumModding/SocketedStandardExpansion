@@ -7,10 +7,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
-import net.minecraftforge.event.entity.player.ArrowLooseEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.common.socketable.SocketableHandler;
@@ -18,7 +14,7 @@ import socketed.api.common.socketable.ISocketable;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketed.api.socket.gem.effect.activatable.callback.CancelEventCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 import socketed.api.socket.gem.effect.slot.SocketedSlotTypes;
 import socketedstandardexpansion.SocketedStandardExpansionCommon;
@@ -42,14 +38,14 @@ public class RangedShotActivator extends GenericActivator {
 	}
 
 	/**
-	 * Called on ArrowLooseEvent
+	 * Called when a player releases a bow
 	 * @param effect the effect parent of this activator
-	 * @param callback the ArrowLooseEvent callback, allows effects to cancel the shot
+	 * @param callback the cancellable callback, allows effects to cancel the shot
 	 * @param player the player that is the source of the effect and that is shooting
 	 * @param velocity the arrow velocity from the bow's charge, between 0 and 1
 	 * @param directlyActivated if the source of the effect is the bow being shot rather than the player's effect cache
 	 */
-	protected void attemptRangedShotActivation(ActivatableGemEffect effect, GenericEventCallback<ArrowLooseEvent> callback, EntityPlayer player, float velocity, boolean directlyActivated) {
+	protected void attemptRangedShotActivation(ActivatableGemEffect effect, CancelEventCallback callback, EntityPlayer player, float velocity, boolean directlyActivated) {
 		if(directlyActivated != this.directlyActivated) return;
 		if(velocity < this.minimumCharge) return;
 		if(this.testCondition(callback, player, player)) {
@@ -83,45 +79,38 @@ public class RangedShotActivator extends GenericActivator {
 		return super.validate();
 	}
 
-	@Mod.EventBusSubscriber
-	public static class EventHandler {
+	/**
+	 * Handling for RangedShotActivators, called when a player releases a bow
+	 * @param charge the ticks the bow was drawn for
+	 */
+	public static void handleArrowLoose(EntityPlayer player, ItemStack bow, int charge, boolean hasAmmo, CancelEventCallback callback) {
+		if(player == null || player.world.isRemote) return;
+		if(!hasAmmo) return;
+		if(charge < 0) return;
+		float velocity = ItemBow.getArrowVelocity(charge);
+		if(velocity < 0.1F) return;
 
-		/**
-		 * Event handling for RangedShotActivators
-		 */
-		@SubscribeEvent(priority = EventPriority.LOW)
-		public static void onArrowLoose(ArrowLooseEvent event) {
-			EntityPlayer player = event.getEntityPlayer();
-			if(player == null || player.world.isRemote) return;
-			if(!event.hasAmmo()) return;
-			if(event.getCharge() < 0) return;
-			float velocity = ItemBow.getArrowVelocity(event.getCharge());
-			if(velocity < 0.1F) return;
-
-			GenericEventCallback<ArrowLooseEvent> callback = new GenericEventCallback<>(event);
-
-			//Handle cached effects
-			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
-			if(cachedEffects != null) {
-				for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(RangedShotActivator.class)) {
-					((RangedShotActivator)effect.getActivator()).attemptRangedShotActivation(effect, callback, player, velocity, false);
-				}
+		//Handle cached effects
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
+		if(cachedEffects != null) {
+			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(RangedShotActivator.class)) {
+				((RangedShotActivator)effect.getActivator()).attemptRangedShotActivation(effect, callback, player, velocity, false);
 			}
+		}
 
-			if(event.isCanceled()) return;
+		if(callback.isCancelled()) return;
 
-			//Handle direct activation effects from the bow being shot
-			ItemStack bow = event.getBow();
-			if(bow.isEmpty()) return;
-			ISocketable sockets = SocketableHandler.get(bow);
-			if(sockets == null) return;
+		//Handle direct activation effects from the bow being shot
+		if(bow.isEmpty()) return;
 
-			EnumHand hand = player.getActiveHand();
-			for(GenericGemEffect effect : sockets.getAllActiveEffects(hand == EnumHand.OFF_HAND ? SocketedSlotTypes.OFFHAND : SocketedSlotTypes.MAINHAND)) {
-				if(effect instanceof ActivatableGemEffect && ((ActivatableGemEffect)effect).getActivator() instanceof RangedShotActivator) {
-					RangedShotActivator activator = (RangedShotActivator)((ActivatableGemEffect)effect).getActivator();
-					activator.attemptRangedShotActivation((ActivatableGemEffect)effect, callback, player, velocity, true);
-				}
+		ISocketable sockets = SocketableHandler.get(bow);
+		if(sockets == null) return;
+
+		EnumHand hand = player.getActiveHand();
+		for(GenericGemEffect effect : sockets.getAllActiveEffects(hand == EnumHand.OFF_HAND ? SocketedSlotTypes.OFFHAND : SocketedSlotTypes.MAINHAND)) {
+			if(effect instanceof ActivatableGemEffect && ((ActivatableGemEffect)effect).getActivator() instanceof RangedShotActivator) {
+				RangedShotActivator activator = (RangedShotActivator)((ActivatableGemEffect)effect).getActivator();
+				activator.attemptRangedShotActivation((ActivatableGemEffect)effect, callback, player, velocity, true);
 			}
 		}
 	}

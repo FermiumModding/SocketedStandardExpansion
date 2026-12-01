@@ -7,11 +7,9 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.entity.player.CriticalHitEvent;
-import net.minecraftforge.fml.common.eventhandler.Event;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.CriticalHitCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
@@ -63,21 +61,19 @@ public class CriticalModifierGemEffect extends ActivatableGemEffect {
 	//Only modifies the critical hit of the attacking player, so the effect needs to target Self
 	@Override
 	public void performEffect(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
-		if(!(callback instanceof GenericEventCallback)) return;
-		Event genericEvent = ((GenericEventCallback<?>) callback).getEvent();
-		if(!(genericEvent instanceof CriticalHitEvent)) return;
-		CriticalHitEvent event = (CriticalHitEvent) genericEvent;
-		if(event.getEntityPlayer() != effectTarget) return;
+		if(!(callback instanceof CriticalHitCallback)) return;
+		CriticalHitCallback criticalHit = (CriticalHitCallback)callback;
+		if(criticalHit.getPlayer() != effectTarget) return;
 
 		if(this.forceCritical != null) {
-			event.setResult(this.forceCritical ? Event.Result.ALLOW : Event.Result.DENY);
+			criticalHit.setForcedCritical(this.forceCritical);
 			//Non-critical hits start with a multiplier of 1
-			if(this.forceCritical && !event.isVanillaCritical() && event.getDamageModifier() == event.getOldDamageModifier())
-				event.setDamageModifier(VANILLA_CRIT_MULTIPLIER);
+			if(this.forceCritical && !criticalHit.isVanillaCritical() && criticalHit.getDamageModifier() == criticalHit.getOldDamageModifier())
+				criticalHit.setDamageModifier(VANILLA_CRIT_MULTIPLIER);
 		}
 		if(this.amount != null) {
-			float modifier = this.operation == Operation.MULTIPLY ? event.getDamageModifier() * this.amount : event.getDamageModifier() + this.amount;
-			event.setDamageModifier(Math.max(0, modifier));
+			float modifier = this.operation == Operation.MULTIPLY ? criticalHit.getDamageModifier() * this.amount : criticalHit.getDamageModifier() + this.amount;
+			criticalHit.setDamageModifier(Math.max(0, modifier));
 		}
 	}
 

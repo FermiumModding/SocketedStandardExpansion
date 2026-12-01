@@ -5,16 +5,11 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.event.entity.player.CriticalHitEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.CriticalHitCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 
 import javax.annotation.Nullable;
@@ -31,12 +26,8 @@ public class CriticalHitActivator extends GenericActivator {
 		this.requireCritical = requireCritical;
 	}
 
-	public static boolean isCritical(CriticalHitEvent event) {
-		return event.getResult() == Event.Result.ALLOW || event.isVanillaCritical() && event.getResult() == Event.Result.DEFAULT;
-	}
-
-	protected void attemptCriticalHitActivation(ActivatableGemEffect effect, GenericEventCallback<CriticalHitEvent> callback, EntityPlayer player, EntityLivingBase target) {
-		if(this.requireCritical && !isCritical(callback.getEvent())) return;
+	protected void attemptCriticalHitActivation(ActivatableGemEffect effect, CriticalHitCallback callback, EntityPlayer player, EntityLivingBase target) {
+		if(this.requireCritical && !callback.isCritical()) return;
 		if(this.testCondition(callback, player, target))
 			effect.affectTargets(callback, player, target);
 	}
@@ -60,26 +51,18 @@ public class CriticalHitActivator extends GenericActivator {
 		return super.validate();
 	}
 
-	@Mod.EventBusSubscriber
-	public static class EventHandler {
+	/**
+	 * Handling for CriticalHitActivators, called when a melee hit by a player checks for a critical hit, also receives RLCombat critical hits
+	 */
+	public static void handleCriticalHit(CriticalHitCallback callback) {
+		EntityPlayer player = callback.getPlayer();
+		if(player.world.isRemote) return;
 
-		/**
-		 * Event handling for CriticalHitActivators, also receives RLCombat critical hits
-		 */
-		@SubscribeEvent(priority = EventPriority.LOW)
-		public static void onCriticalHit(CriticalHitEvent event) {
-			EntityPlayer player = event.getEntityPlayer();
-			if(player.world.isRemote) return;
-			if(!(event.getTarget() instanceof EntityLivingBase)) return;
-			EntityLivingBase target = (EntityLivingBase) event.getTarget();
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
+		if(cachedEffects == null) return;
 
-			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
-			if(cachedEffects == null) return;
-
-			GenericEventCallback<CriticalHitEvent> callback = new GenericEventCallback<>(event);
-			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(CriticalHitActivator.class)) {
-				((CriticalHitActivator) effect.getActivator()).attemptCriticalHitActivation(effect, callback, player, target);
-			}
+		for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(CriticalHitActivator.class)) {
+			((CriticalHitActivator) effect.getActivator()).attemptCriticalHitActivation(effect, callback, player, callback.getTarget());
 		}
 	}
 }

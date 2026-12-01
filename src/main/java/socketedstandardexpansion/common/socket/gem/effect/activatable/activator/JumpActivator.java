@@ -3,14 +3,11 @@ package socketedstandardexpansion.common.socket.gem.effect.activatable.activator
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketed.api.socket.gem.effect.activatable.callback.CancelEventCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 
 import javax.annotation.Nullable;
@@ -23,7 +20,7 @@ public class JumpActivator extends GenericActivator {
 		super(condition);
 	}
 
-	protected void attemptJumpActivation(ActivatableGemEffect effect, GenericEventCallback<LivingEvent.LivingJumpEvent> callback, EntityPlayer player) {
+	protected void attemptJumpActivation(ActivatableGemEffect effect, CancelEventCallback callback, EntityPlayer player) {
 		if(this.testCondition(callback, player, player)) {
 			effect.affectTargets(callback, player, player);
 		}
@@ -39,25 +36,19 @@ public class JumpActivator extends GenericActivator {
 		return TYPE_NAME;
 	}
 
-	@Mod.EventBusSubscriber
-	public static class EventHandler {
-		
-		/**
-		 * Event Handling for JumpActivators
-		 */
-		@SubscribeEvent
-		public static void onLivingJump(LivingEvent.LivingJumpEvent event) {
-			if(!(event.getEntityLiving() instanceof EntityPlayer)) return;
-			EntityPlayer player = (EntityPlayer)event.getEntityLiving();
-			if(player.world.isRemote) return;
+	/**
+	 * Handling for JumpActivators, called when a player jumps
+	 * Jumping can not be cancelled, the callback is only for effects that expect one
+	 */
+	public static void handleJump(EntityPlayer player) {
+		if(player.world.isRemote) return;
 
-			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
-			if(cachedEffects == null) return;
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
+		if(cachedEffects == null) return;
 
-			GenericEventCallback<LivingEvent.LivingJumpEvent> callback = new GenericEventCallback<>(event);
-			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(JumpActivator.class)) {
-				((JumpActivator)effect.getActivator()).attemptJumpActivation(effect, callback, player);
-			}
+		CancelEventCallback callback = new CancelEventCallback(false);
+		for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(JumpActivator.class)) {
+			((JumpActivator)effect.getActivator()).attemptJumpActivation(effect, callback, player);
 		}
 	}
 }

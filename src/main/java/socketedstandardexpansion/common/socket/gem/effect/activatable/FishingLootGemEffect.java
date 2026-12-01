@@ -15,11 +15,9 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.LootTableList;
-import net.minecraftforge.event.entity.player.ItemFishedEvent;
-import net.minecraftforge.fml.common.eventhandler.Event;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.FishingCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
@@ -50,13 +48,11 @@ public class FishingLootGemEffect extends ActivatableGemEffect {
 	//Rolls the vanilla fishing loot table again and pulls the loot towards the angler the same way vanilla does
 	@Override
 	public void performEffect(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
-		if(!(callback instanceof GenericEventCallback)) return;
-		Event genericEvent = ((GenericEventCallback<?>) callback).getEvent();
-		if(!(genericEvent instanceof ItemFishedEvent)) return;
-		ItemFishedEvent event = (ItemFishedEvent) genericEvent;
-		EntityPlayer angler = event.getEntityPlayer();
+		if(!(callback instanceof FishingCallback)) return;
+		FishingCallback fishing = (FishingCallback)callback;
+		EntityPlayer angler = fishing.getAngler();
 		if(angler != effectTarget || !(angler.world instanceof WorldServer)) return;
-		EntityFishHook hook = event.getHookEntity();
+		EntityFishHook hook = fishing.getHook();
 
 		LootContext context = new LootContext.Builder((WorldServer) angler.world)
 				.withLuck(getRodLuck(angler) + angler.getLuck())

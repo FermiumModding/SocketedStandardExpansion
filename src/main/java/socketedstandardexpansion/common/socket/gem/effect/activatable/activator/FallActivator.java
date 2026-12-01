@@ -5,15 +5,11 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketed.api.socket.gem.effect.activatable.callback.CancelEventCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
@@ -31,7 +27,7 @@ public class FallActivator extends GenericActivator {
 		this.minimumDistance = minimumDistance;
 	}
 
-	protected void attemptFallActivation(ActivatableGemEffect effect, GenericEventCallback<LivingFallEvent> callback, EntityPlayer player, float distance) {
+	protected void attemptFallActivation(ActivatableGemEffect effect, CancelEventCallback callback, EntityPlayer player, float distance) {
 		if(distance < this.minimumDistance) return;
 		if(this.testCondition(callback, player, player)) {
 			effect.affectTargets(callback, player, player);
@@ -61,25 +57,17 @@ public class FallActivator extends GenericActivator {
 		return super.validate();
 	}
 
-	@Mod.EventBusSubscriber
-	public static class EventHandler {
+	/**
+	 * Handling for FallActivators, called when a player lands from a fall
+	 */
+	public static void handleFall(EntityPlayer player, float distance, CancelEventCallback callback) {
+		if(player.world.isRemote) return;
 
-		/**
-		 * Event Handling for FallActivators
-		 */
-		@SubscribeEvent(priority = EventPriority.LOW)
-		public static void onLivingFall(LivingFallEvent event) {
-			if(!(event.getEntityLiving() instanceof EntityPlayer)) return;
-			EntityPlayer player = (EntityPlayer)event.getEntityLiving();
-			if(player.world.isRemote) return;
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
+		if(cachedEffects == null) return;
 
-			IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
-			if(cachedEffects == null) return;
-
-			GenericEventCallback<LivingFallEvent> callback = new GenericEventCallback<>(event);
-			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(FallActivator.class)) {
-				((FallActivator)effect.getActivator()).attemptFallActivation(effect, callback, player, event.getDistance());
-			}
+		for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(FallActivator.class)) {
+			((FallActivator)effect.getActivator()).attemptFallActivation(effect, callback, player, distance);
 		}
 	}
 }

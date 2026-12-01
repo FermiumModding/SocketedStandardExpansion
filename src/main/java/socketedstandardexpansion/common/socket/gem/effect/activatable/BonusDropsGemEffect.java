@@ -12,6 +12,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Enchantments;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
@@ -19,12 +20,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.LootTable;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.world.BlockEvent;
-import net.minecraftforge.fml.common.eventhandler.Event;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
+import socketed.api.socket.gem.effect.activatable.callback.DeathCallback;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.BlockBreakCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
@@ -59,21 +58,16 @@ public class BonusDropsGemEffect extends ActivatableGemEffect {
 	@Override
 	public void performEffect(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
 		if(playerSource == null || effectTarget == null || playerSource.world.isRemote) return;
-		if(!(callback instanceof GenericEventCallback)) return;
-		Event event = ((GenericEventCallback<?>)callback).getEvent();
-
-		if(event instanceof BlockEvent.BreakEvent && effectTarget == playerSource) {
-			this.rollBlockDrops(playerSource, (BlockEvent.BreakEvent)event);
+		if(callback instanceof BlockBreakCallback && effectTarget == playerSource) {
+			BlockBreakCallback blockBreak = (BlockBreakCallback)callback;
+			this.rollBlockDrops(playerSource, blockBreak.getWorld(), blockBreak.getPos(), blockBreak.getState());
 		}
-		else if(event instanceof LivingDeathEvent && effectTarget == ((LivingDeathEvent)event).getEntityLiving()) {
-			this.rollLootTable(playerSource, (LivingDeathEvent)event);
+		else if(callback instanceof DeathCallback && effectTarget == ((DeathCallback)callback).getKilled()) {
+			this.rollLootTable(playerSource, ((DeathCallback)callback).getKilled(), ((DeathCallback)callback).getSource());
 		}
 	}
 
-	private void rollBlockDrops(EntityPlayer player, BlockEvent.BreakEvent event) {
-		World world = event.getWorld();
-		BlockPos pos = event.getPos();
-		IBlockState state = event.getState();
+	private void rollBlockDrops(EntityPlayer player, World world, BlockPos pos, IBlockState state) {
 		Block block = state.getBlock();
 		if(player.isCreative()) return;
 		if(block.hasTileEntity(state)) return;
@@ -98,9 +92,9 @@ public class BonusDropsGemEffect extends ActivatableGemEffect {
 		}
 	}
 
-	private void rollLootTable(EntityPlayer player, LivingDeathEvent event) {
-		if(!(event.getEntityLiving() instanceof EntityLiving)) return;
-		EntityLiving killed = (EntityLiving)event.getEntityLiving();
+	private void rollLootTable(EntityPlayer player, EntityLivingBase killedEntity, DamageSource source) {
+		if(!(killedEntity instanceof EntityLiving)) return;
+		EntityLiving killed = (EntityLiving)killedEntity;
 		if(!(killed.world instanceof WorldServer)) return;
 		if(!((IEntityLivingBaseMixin)killed).socketedstandardexpansion$invokeCanDropLoot()) return;
 		if(!killed.world.getGameRules().getBoolean("doMobLoot")) return;
@@ -112,7 +106,7 @@ public class BonusDropsGemEffect extends ActivatableGemEffect {
 		LootTable table = killed.world.getLootTableManager().getLootTableFromLocation(location);
 		LootContext context = new LootContext.Builder((WorldServer)killed.world)
 				.withLootedEntity(killed)
-				.withDamageSource(event.getSource())
+				.withDamageSource(source)
 				.withPlayer(player)
 				.withLuck(player.getLuck())
 				.build();
