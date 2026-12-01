@@ -6,8 +6,6 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import socketedstandardexpansion.common.config.DefaultJsonConfig;
-import socketedstandardexpansion.common.init.ModRegistry;
 
 @Mod(
         modid = SocketedStandardExpansion.MODID,
@@ -31,8 +29,6 @@ public class SocketedStandardExpansion {
 
     @Mod.EventHandler
     public static void init(FMLInitializationEvent event) {
-        ModRegistry.init();
-        DefaultJsonConfig.initializeBuiltinEntries();
     }
 
     @Mod.EventHandler
