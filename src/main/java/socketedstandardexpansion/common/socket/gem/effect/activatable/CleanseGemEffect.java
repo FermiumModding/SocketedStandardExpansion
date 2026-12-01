@@ -1,13 +1,12 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
@@ -44,11 +43,10 @@ public class CleanseGemEffect extends ActivatableGemEffect {
 		this.potionName = potionName;
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		if(this.potion != null) return I18n.format("socketed.tooltip.effect.cleanse.potion", I18n.format(this.potion.getName()));
-		return I18n.format("socketed.tooltip.effect.cleanse." + this.cleanseType.name().toLowerCase(Locale.ROOT));
+	public ITextComponent getTooltipComponent() {
+		if(this.potion != null) return new TextComponentTranslation("socketed.tooltip.effect.cleanse.potion", new TextComponentTranslation(this.potion.getName()));
+		return new TextComponentTranslation("socketed.tooltip.effect.cleanse." + this.cleanseType.name().toLowerCase(Locale.ROOT));
 	}
 
 	@Override

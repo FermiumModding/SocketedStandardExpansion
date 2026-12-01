@@ -3,7 +3,8 @@ package socketedstandardexpansion.common.socket.gem.effect.activatable;
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -21,8 +22,6 @@ import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
@@ -52,10 +51,9 @@ public class BonusDropsGemEffect extends ActivatableGemEffect {
 		this.rolls = rolls;
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		return I18n.format("socketed.tooltip.effect.bonusdrops", this.rolls);
+	public ITextComponent getTooltipComponent() {
+		return new TextComponentTranslation("socketed.tooltip.effect.bonusdrops", this.rolls);
 	}
 
 	@Override

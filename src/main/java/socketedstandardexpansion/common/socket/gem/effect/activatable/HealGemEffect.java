@@ -1,15 +1,14 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
@@ -37,14 +36,13 @@ public class HealGemEffect extends ActivatableGemEffect {
 		this.damagePercent = damagePercent;
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
+	public ITextComponent getTooltipComponent() {
 		String flat = ItemStack.DECIMALFORMAT.format(this.amount);
 		String percent = ItemStack.DECIMALFORMAT.format(this.damagePercent * 100.0F);
-		if(this.amount > 0 && this.damagePercent > 0) return I18n.format("socketed.tooltip.effect.heal.both", flat, percent);
-		if(this.damagePercent > 0) return I18n.format("socketed.tooltip.effect.heal.percent", percent);
-		return I18n.format("socketed.tooltip.effect.heal", flat);
+		if(this.amount > 0 && this.damagePercent > 0) return new TextComponentTranslation("socketed.tooltip.effect.heal.both", flat, percent);
+		if(this.damagePercent > 0) return new TextComponentTranslation("socketed.tooltip.effect.heal.percent", percent);
+		return new TextComponentTranslation("socketed.tooltip.effect.heal", flat);
 	}
 
 	@Override

@@ -1,7 +1,8 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable.activator;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
@@ -9,8 +10,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
 import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
@@ -42,10 +41,9 @@ public class CriticalHitActivator extends GenericActivator {
 			effect.affectTargets(callback, player, target);
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		return I18n.format(this.requireCritical ? "socketed.tooltip.activator.criticalhit" : "socketed.tooltip.activator.criticalhit.any");
+	public ITextComponent getTooltipComponent() {
+		return new TextComponentTranslation(this.requireCritical ? "socketed.tooltip.activator.criticalhit" : "socketed.tooltip.activator.criticalhit.any");
 	}
 
 	@Override

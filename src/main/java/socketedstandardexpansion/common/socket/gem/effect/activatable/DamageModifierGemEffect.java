@@ -1,15 +1,14 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
@@ -43,13 +42,12 @@ public class DamageModifierGemEffect extends ActivatableGemEffect {
 		this.operation = operation;
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
+	public ITextComponent getTooltipComponent() {
 		if(this.operation == Operation.MULTIPLY) {
-			return I18n.format("socketed.tooltip.effect.damagemodifier.multiply", ItemStack.DECIMALFORMAT.format(this.amount));
+			return new TextComponentTranslation("socketed.tooltip.effect.damagemodifier.multiply", ItemStack.DECIMALFORMAT.format(this.amount));
 		}
-		return I18n.format("socketed.tooltip.effect.damagemodifier.add", (this.amount >= 0 ? "+" : "") + ItemStack.DECIMALFORMAT.format(this.amount));
+		return new TextComponentTranslation("socketed.tooltip.effect.damagemodifier.add", (this.amount >= 0 ? "+" : "") + ItemStack.DECIMALFORMAT.format(this.amount));
 	}
 
 	@Override

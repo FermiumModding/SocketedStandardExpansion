@@ -1,9 +1,8 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable.activator;
 
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.CancelEventCallback;
@@ -32,10 +31,9 @@ public class DeathTotemCheckActivator extends GenericActivator {
 		}
 	}
 	
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		return I18n.format("socketed.tooltip.activator.deathtotemcheck");
+	public ITextComponent getTooltipComponent() {
+		return new TextComponentTranslation("socketed.tooltip.activator.deathtotemcheck");
 	}
 	
 	@Override

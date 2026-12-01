@@ -1,14 +1,14 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
@@ -48,17 +48,16 @@ public class CriticalModifierGemEffect extends ActivatableGemEffect {
 		this.forceCritical = forceCritical;
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		StringBuilder tooltip = new StringBuilder();
-		if(this.forceCritical != null) tooltip.append(I18n.format(this.forceCritical ? "socketed.tooltip.effect.criticalmodifier.force" : "socketed.tooltip.effect.criticalmodifier.deny"));
+	public ITextComponent getTooltipComponent() {
+		ITextComponent tooltip = new TextComponentString("");
+		if(this.forceCritical != null) tooltip.appendSibling(new TextComponentTranslation(this.forceCritical ? "socketed.tooltip.effect.criticalmodifier.force" : "socketed.tooltip.effect.criticalmodifier.deny"));
 		if(this.amount != null) {
-			if(tooltip.length() > 0) tooltip.append(", ");
-			if(this.operation == Operation.MULTIPLY) tooltip.append(I18n.format("socketed.tooltip.effect.criticalmodifier.multiply", ItemStack.DECIMALFORMAT.format(this.amount)));
-			else tooltip.append(I18n.format("socketed.tooltip.effect.criticalmodifier.add", (this.amount >= 0 ? "+" : "") + ItemStack.DECIMALFORMAT.format(this.amount)));
+			if(this.forceCritical != null) tooltip.appendText(", ");
+			if(this.operation == Operation.MULTIPLY) tooltip.appendSibling(new TextComponentTranslation("socketed.tooltip.effect.criticalmodifier.multiply", ItemStack.DECIMALFORMAT.format(this.amount)));
+			else tooltip.appendSibling(new TextComponentTranslation("socketed.tooltip.effect.criticalmodifier.add", (this.amount >= 0 ? "+" : "") + ItemStack.DECIMALFORMAT.format(this.amount)));
 		}
-		return tooltip.toString();
+		return tooltip;
 	}
 
 	//Only modifies the critical hit of the attacking player, so the effect needs to target Self

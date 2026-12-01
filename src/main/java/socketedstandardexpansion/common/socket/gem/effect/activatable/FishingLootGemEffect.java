@@ -1,7 +1,8 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -16,8 +17,6 @@ import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.LootTableList;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
@@ -43,10 +42,9 @@ public class FishingLootGemEffect extends ActivatableGemEffect {
 		this.rolls = rolls;
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		return I18n.format("socketed.tooltip.effect.fishingloot", this.rolls);
+	public ITextComponent getTooltipComponent() {
+		return new TextComponentTranslation("socketed.tooltip.effect.fishingloot", this.rolls);
 	}
 
 	//Rolls the vanilla fishing loot table again and pulls the loot towards the angler the same way vanilla does

@@ -1,7 +1,8 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable.activator;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
@@ -10,8 +11,6 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
 import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
 import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
@@ -58,10 +57,9 @@ public class RangedShotActivator extends GenericActivator {
 		}
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		return I18n.format("socketed.tooltip.activator.rangedshot");
+	public ITextComponent getTooltipComponent() {
+		return new TextComponentTranslation("socketed.tooltip.activator.rangedshot");
 	}
 
 	@Override

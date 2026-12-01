@@ -1,12 +1,11 @@
 package socketedstandardexpansion.common.socket.gem.effect.activatable.activator;
 
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
 import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
@@ -30,10 +29,9 @@ public class JumpActivator extends GenericActivator {
 		}
 	}
 
-	@SideOnly(Side.CLIENT)
 	@Override
-	public String getTooltipString() {
-		return I18n.format("socketed.tooltip.activator.jump");
+	public ITextComponent getTooltipComponent() {
+		return new TextComponentTranslation("socketed.tooltip.activator.jump");
 	}
 
 	@Override

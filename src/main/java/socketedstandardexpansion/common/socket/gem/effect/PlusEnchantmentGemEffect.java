@@ -1,11 +1,10 @@
 package socketedstandardexpansion.common.socket.gem.effect;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
 import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
 import socketed.api.util.SocketedUtil;
@@ -56,10 +55,9 @@ public class PlusEnchantmentGemEffect extends GenericGemEffect {
         return Math.max(level + addedAmount, enchantment.getMinLevel());
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
-    public String getTooltip(boolean onItem) {
-        return I18n.format("socketed.tooltip.effect.plusenchantment", this.amount, I18n.format(this.enchantment.getName()));
+    public ITextComponent getTooltip(boolean onItem) {
+        return new TextComponentTranslation("socketed.tooltip.effect.plusenchantment", this.amount, new TextComponentTranslation(this.enchantment.getName()));
     }
 
     @Override
