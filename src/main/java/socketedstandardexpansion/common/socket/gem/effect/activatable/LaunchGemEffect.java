@@ -10,7 +10,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -51,8 +51,8 @@ public class LaunchGemEffect extends ActivatableGemEffect {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-			if(this.strength == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be defined");
-			else if(!Float.isFinite(this.strength) || this.strength <= 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be above 0");
+			if(this.strength == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be defined");
+			else if(!Float.isFinite(this.strength) || this.strength <= 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be above 0");
 			else return true;
 		}
 		return false;

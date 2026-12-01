@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.EntityPropertyCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -70,7 +70,7 @@ public class EntityStateCondition extends EntityPropertyCondition {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-			if(this.state == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, state must be one of " + Arrays.toString(EntityState.values()));
+			if(this.state == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, state must be one of " + Arrays.toString(EntityState.values()));
 			else return true;
 		}
 		return false;

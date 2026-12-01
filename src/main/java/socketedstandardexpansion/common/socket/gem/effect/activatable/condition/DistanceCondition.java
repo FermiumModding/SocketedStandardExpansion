@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -32,8 +32,8 @@ public class DistanceCondition extends GenericCondition {
 	
 	@Override
 	public boolean validate() {
-		if(this.distance == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, distance null");
-		else if(this.distance < 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, distance must be positive or zero");
+		if(this.distance == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, distance null");
+		else if(this.distance < 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, distance must be positive or zero");
 		else return true;
 		return false;
 	}

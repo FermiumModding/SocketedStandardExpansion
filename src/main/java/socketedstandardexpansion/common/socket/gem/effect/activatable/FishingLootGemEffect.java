@@ -24,7 +24,7 @@ import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
 import socketed.common.socket.gem.effect.activatable.activator.MultiEffectActivator;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 import socketedstandardexpansion.common.socket.gem.effect.activatable.activator.FishingActivator;
 
 import javax.annotation.Nullable;
@@ -99,10 +99,10 @@ public class FishingLootGemEffect extends ActivatableGemEffect {
 	public boolean validate() {
 		if(!super.validate()) return false;
 		if(this.rolls == null) this.rolls = 1;
-		if(this.rolls < 1) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, rolls can not be less than 1");
+		if(this.rolls < 1) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, rolls can not be less than 1");
 		else {
 			if(!(this.getActivator() instanceof FishingActivator) && !(this.getActivator() instanceof MultiEffectActivator))
-				SocketedStandardExpansion.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, requires the Fishing activator to have any effect");
+				SocketedStandardExpansionCommon.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, requires the Fishing activator to have any effect");
 			return true;
 		}
 		return false;

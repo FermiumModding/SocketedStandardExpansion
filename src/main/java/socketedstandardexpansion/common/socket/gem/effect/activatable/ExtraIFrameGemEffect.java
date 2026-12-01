@@ -10,7 +10,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -50,7 +50,7 @@ public class ExtraIFrameGemEffect extends ActivatableGemEffect {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-			if(this.ticks == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, tick amount must be defined");
+			if(this.ticks == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, tick amount must be defined");
 			else return true;
 		}
 		return false;

@@ -12,7 +12,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -85,7 +85,7 @@ public class CleanseGemEffect extends ActivatableGemEffect {
 			if(this.potionName != null && !this.potionName.isEmpty()) {
 				this.potion = Potion.getPotionFromResourceLocation(this.potionName);
 				if(this.potion == null) {
-					SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", potion does not exist");
+					SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", potion does not exist");
 					return false;
 				}
 			}

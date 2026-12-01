@@ -11,7 +11,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -84,8 +84,8 @@ public class KnockbackGemEffect extends ActivatableGemEffect {
 		if(this.inverted == null) this.inverted = false;
 		
 		if(super.validate()) {
-			if(this.strength == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be defined");
-			else if(this.strength <= 0.0F) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be greater than 0");
+			if(this.strength == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be defined");
+			else if(this.strength <= 0.0F) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be greater than 0");
 			else return true;
 		}
 		return false;

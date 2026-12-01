@@ -31,7 +31,7 @@ import socketed.api.socket.gem.effect.slot.ISlotType;
 import socketed.api.util.SocketedUtil;
 import socketed.common.socket.gem.effect.activatable.activator.KillActivator;
 import socketed.common.socket.gem.effect.activatable.activator.MultiEffectActivator;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 import socketedstandardexpansion.common.socket.gem.effect.activatable.activator.BlockBreakActivator;
 import socketedstandardexpansion.mixin.vanilla.IEntityLivingBaseMixin;
 import socketedstandardexpansion.mixin.vanilla.IEntityLivingMixin;
@@ -136,11 +136,11 @@ public class BonusDropsGemEffect extends ActivatableGemEffect {
 	public boolean validate() {
 		if(super.validate()) {
 			if(this.rolls == null) this.rolls = 1;
-			if(this.rolls < 1) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, rolls can not be less than 1");
+			if(this.rolls < 1) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, rolls can not be less than 1");
 			else {
 				GenericActivator activator = this.getActivator();
 				if(!(activator instanceof BlockBreakActivator) && !(activator instanceof KillActivator) && !(activator instanceof MultiEffectActivator)) {
-					SocketedStandardExpansion.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, requires the Block Break or Kill activator to have any effect");
+					SocketedStandardExpansionCommon.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, requires the Block Break or Kill activator to have any effect");
 				}
 				return true;
 			}

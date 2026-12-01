@@ -15,7 +15,7 @@ import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -55,7 +55,7 @@ public class FallActivator extends GenericActivator {
 	public boolean validate() {
 		if(this.minimumDistance == null) this.minimumDistance = 3.0F;
 		if(this.minimumDistance < 0) {
-			SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Activator, minimum distance can not be negative");
+			SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Activator, minimum distance can not be negative");
 			return false;
 		}
 		return super.validate();

@@ -7,7 +7,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.EntityPropertyCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -72,7 +72,7 @@ public class WeatherCondition extends EntityPropertyCondition {
 		if(super.validate()) {
 			if(this.requireExposed == null) this.requireExposed = false;
 
-			if(this.weather == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, weather must be one of CLEAR, RAIN, THUNDER");
+			if(this.weather == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, weather must be one of CLEAR, RAIN, THUNDER");
 			else return true;
 		}
 		return false;

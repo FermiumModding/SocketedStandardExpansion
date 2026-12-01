@@ -7,7 +7,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.EntityPropertyCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -55,10 +55,10 @@ public class PotionActiveCondition extends EntityPropertyCondition {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-			if (this.potionName == null || this.potionName.isEmpty()) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, potion name null or empty");
+			if (this.potionName == null || this.potionName.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, potion name null or empty");
 			else {
 				this.potion = Potion.getPotionFromResourceLocation(this.potionName);
-				if (this.potion == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, " + this.potionName + ", potion does not exist");
+				if (this.potion == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, " + this.potionName + ", potion does not exist");
 				else return true;
 			}
 		}

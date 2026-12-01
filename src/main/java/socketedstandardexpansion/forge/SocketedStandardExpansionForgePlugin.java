@@ -1,4 +1,4 @@
-package socketedstandardexpansion;
+package socketedstandardexpansion.forge;
 
 import fermiumbooter.FermiumRegistryAPI;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
@@ -7,9 +7,9 @@ import org.spongepowered.asm.launch.MixinBootstrap;
 import java.util.Map;
 
 @IFMLLoadingPlugin.MCVersion("1.12.2")
-public class SocketedStandardExpansionPlugin implements IFMLLoadingPlugin {
+public class SocketedStandardExpansionForgePlugin implements IFMLLoadingPlugin {
 
-    public SocketedStandardExpansionPlugin() {
+    public SocketedStandardExpansionForgePlugin() {
         MixinBootstrap.init();
         FermiumRegistryAPI.enqueueMixin(false, "mixins.socketedstandardexpansion.vanilla.json");
     }

@@ -7,7 +7,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -35,7 +35,7 @@ public class IsSpecificEntityCondition extends GenericCondition {
 
 	@Override
 	public boolean validate() {
-		if(entityName == null || entityName.isEmpty()) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define entity mob id");
+		if(entityName == null || entityName.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define entity mob id");
 		else return true;
 		return false;
 	}

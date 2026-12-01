@@ -6,7 +6,7 @@ import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.player.EntityPlayer;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.EntityPropertyCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -41,7 +41,7 @@ public class CreatureAttributeCondition extends EntityPropertyCondition {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-			if(this.creatureAttribute == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, creature attribute must be one of UNDEFINED, UNDEAD, ARTHROPOD, ILLAGER");
+			if(this.creatureAttribute == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, creature attribute must be one of UNDEFINED, UNDEAD, ARTHROPOD, ILLAGER");
 			else return true;
 		}
 		return false;

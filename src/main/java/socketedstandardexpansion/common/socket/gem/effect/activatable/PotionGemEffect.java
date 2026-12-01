@@ -13,7 +13,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -103,14 +103,14 @@ public class PotionGemEffect extends ActivatableGemEffect {
     @Override
     public boolean validate() {
         if(super.validate()) {
-            if(this.potionName == null || this.potionName.isEmpty()) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, potion name null or empty");
+            if(this.potionName == null || this.potionName.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, potion name null or empty");
             else {
                 this.potion = Potion.getPotionFromResourceLocation(this.potionName);
-                if(this.potion == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", potion does not exist");
-                else if(this.amplifier == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", amplifier must be defined");
-                else if(this.amplifier < 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", amplifier can not be less than 0");
-                else if(this.duration == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", duration must be defined");
-                else if(this.duration < 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", duration can not be less than 0");
+                if(this.potion == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", potion does not exist");
+                else if(this.amplifier == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", amplifier must be defined");
+                else if(this.amplifier < 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", amplifier can not be less than 0");
+                else if(this.duration == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", duration must be defined");
+                else if(this.duration < 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.potionName + ", duration can not be less than 0");
                 else return true;
             }
         }

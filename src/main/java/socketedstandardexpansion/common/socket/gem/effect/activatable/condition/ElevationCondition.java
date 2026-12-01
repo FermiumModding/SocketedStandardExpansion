@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.ComparingCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -35,7 +35,7 @@ public class ElevationCondition extends ComparingCondition {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-            if (this.yLvl == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define y level");
+            if (this.yLvl == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define y level");
             else return true;
 		}
 		return false;

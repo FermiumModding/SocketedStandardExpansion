@@ -10,7 +10,7 @@ import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
 import socketed.api.util.SocketedUtil;
 import socketed.api.socket.gem.effect.GenericGemEffect;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -72,11 +72,11 @@ public class PlusEnchantmentGemEffect extends GenericGemEffect {
     @Override
     public boolean validate() {
         if(super.validate()) {
-            if(this.enchantmentName == null || this.enchantmentName.isEmpty()) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, enchantment name null or empty");
+            if(this.enchantmentName == null || this.enchantmentName.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, enchantment name null or empty");
             else {
                 this.enchantment = Enchantment.getEnchantmentByLocation(this.enchantmentName);
-                if(this.enchantment == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.enchantmentName + " enchantment does not exist");
-                else if (this.amount == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.enchantmentName + ", amount invalid");
+                if(this.enchantment == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.enchantmentName + " enchantment does not exist");
+                else if (this.amount == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, " + this.enchantmentName + ", amount invalid");
                 else return true;
             }
         }

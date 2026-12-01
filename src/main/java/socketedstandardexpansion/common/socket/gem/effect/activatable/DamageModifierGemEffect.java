@@ -16,7 +16,7 @@ import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
 import socketed.common.socket.gem.effect.activatable.activator.AttackActivator;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -87,12 +87,12 @@ public class DamageModifierGemEffect extends ActivatableGemEffect {
 		if(super.validate()) {
 			if(this.operation == null) this.operation = Operation.ADD;
 
-			if(this.amount == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be defined");
-			else if(!Float.isFinite(this.amount)) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be finite");
-			else if(this.operation == Operation.MULTIPLY && this.amount < 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, multiply amount can not be negative");
+			if(this.amount == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be defined");
+			else if(!Float.isFinite(this.amount)) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be finite");
+			else if(this.operation == Operation.MULTIPLY && this.amount < 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, multiply amount can not be negative");
 			else {
 				if(this.getActivator() instanceof AttackActivator && ((AttackActivator)this.getActivator()).getEventType() == AttackActivator.EventType.ATTACK) {
-					SocketedStandardExpansion.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, the ATTACK event type has no damage to modify, use HURT or DAMAGE");
+					SocketedStandardExpansionCommon.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, the ATTACK event type has no damage to modify, use HURT or DAMAGE");
 				}
 				return true;
 			}

@@ -16,7 +16,7 @@ import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
 import socketed.common.socket.gem.effect.activatable.activator.MultiEffectActivator;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 import socketedstandardexpansion.common.socket.gem.effect.activatable.activator.CriticalHitActivator;
 
 import javax.annotation.Nullable;
@@ -97,12 +97,12 @@ public class CriticalModifierGemEffect extends ActivatableGemEffect {
 		if(!super.validate()) return false;
 		if(this.operation == null) this.operation = Operation.ADD;
 
-		if(this.amount == null && this.forceCritical == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, must define amount or force critical");
-		else if(this.amount != null && !Float.isFinite(this.amount)) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be finite");
-		else if(this.amount != null && this.operation == Operation.MULTIPLY && this.amount < 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, multiply amount can not be negative");
+		if(this.amount == null && this.forceCritical == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, must define amount or force critical");
+		else if(this.amount != null && !Float.isFinite(this.amount)) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be finite");
+		else if(this.amount != null && this.operation == Operation.MULTIPLY && this.amount < 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, multiply amount can not be negative");
 		else {
 			if(!(this.getActivator() instanceof CriticalHitActivator) && !(this.getActivator() instanceof MultiEffectActivator))
-				SocketedStandardExpansion.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, requires the Critical Hit activator to have any effect");
+				SocketedStandardExpansionCommon.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, requires the Critical Hit activator to have any effect");
 			return true;
 		}
 		return false;

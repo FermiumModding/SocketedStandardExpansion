@@ -12,7 +12,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 import socketedstandardexpansion.mixin.vanilla.IEntityLivingBaseMixin;
 
 import javax.annotation.Nullable;
@@ -91,8 +91,8 @@ public class DamageGemEffect extends ActivatableGemEffect {
 			if(this.damageType == null || this.damageType.isEmpty()) this.damageType = "player";
 			if(this.bypassArmor == null) this.bypassArmor = false;
 			if(this.bypassIFrames == null) this.bypassIFrames = false;
-			if(this.amount == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be defined");
-			else if(!Float.isFinite(this.amount) || this.amount <= 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be greater than 0");
+			if(this.amount == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be defined");
+			else if(!Float.isFinite(this.amount) || this.amount <= 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount must be greater than 0");
 			else return true;
 		}
 		return false;

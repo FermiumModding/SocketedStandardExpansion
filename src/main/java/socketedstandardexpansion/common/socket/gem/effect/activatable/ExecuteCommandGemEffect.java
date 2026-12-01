@@ -18,7 +18,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -82,8 +82,8 @@ public class ExecuteCommandGemEffect extends ActivatableGemEffect {
     @Override
     public boolean validate() {
         if(super.validate()) {
-            if(this.command == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, command must be defined");
-            else if(this.command.isEmpty()) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, command can't be empty");
+            if(this.command == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, command must be defined");
+            else if(this.command.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, command can't be empty");
             else return true;
         }
         return false;

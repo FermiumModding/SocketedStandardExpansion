@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.ComparingCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -38,8 +38,8 @@ public class LightLevelCondition extends ComparingCondition {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-            if (this.lightLvl == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define light level");
-			else if (this.lightLvl < 0 || this.lightLvl >= 16) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, light level has to be between 0 and 15");
+            if (this.lightLvl == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define light level");
+			else if (this.lightLvl < 0 || this.lightLvl >= 16) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, light level has to be between 0 and 15");
             else return true;
 		}
 		return false;

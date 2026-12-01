@@ -7,7 +7,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -37,10 +37,10 @@ public class BiomeTypeCondition extends GenericCondition {
 	
 	@Override
 	public boolean validate() {
-		if(this.biomeTypeName == null || this.biomeTypeName.isEmpty()) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome type name null or empty");
+		if(this.biomeTypeName == null || this.biomeTypeName.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome type name null or empty");
 		else {
 			if(BiomeDictionary.Type.getAll().stream().noneMatch(type -> type.getName().equals(this.biomeTypeName)))
-				SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome type does not exist");
+				SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome type does not exist");
 			else {
 				this.biomeType = BiomeDictionary.Type.getType(this.biomeTypeName);
 				return true;

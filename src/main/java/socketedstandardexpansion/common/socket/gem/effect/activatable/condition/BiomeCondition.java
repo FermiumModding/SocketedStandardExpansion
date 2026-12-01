@@ -8,7 +8,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -37,10 +37,10 @@ public class BiomeCondition extends GenericCondition {
 	
 	@Override
 	public boolean validate() {
-		if(this.biomeId == null || this.biomeId.isEmpty()) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome id null or empty");
+		if(this.biomeId == null || this.biomeId.isEmpty()) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome id null or empty");
 		else {
 			this.biome = ForgeRegistries.BIOMES.getValue(new ResourceLocation(this.biomeId));
-			if(this.biome == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome does not exist");
+			if(this.biome == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, biome does not exist");
 			else return true;
 		}
 		return false;

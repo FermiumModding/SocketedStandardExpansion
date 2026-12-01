@@ -11,7 +11,7 @@ import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 import socketed.api.socket.gem.filter.GenericFilter;
 import socketed.api.util.SocketedUtil;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -54,16 +54,16 @@ public class BlockCondition extends GenericCondition {
 	@Override
 	public boolean validate() {
 		if(this.filters == null || this.filters.isEmpty()) {
-			SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define at least one block filter");
+			SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define at least one block filter");
 			return false;
 		}
 		List<GenericFilter> validFilters = new ArrayList<>();
 		for(GenericFilter filter : this.filters) {
 			if(filter != null && filter.validate()) validFilters.add(filter);
-			else SocketedStandardExpansion.LOGGER.warn("Invalid filter in " + this.getTypeName() + " Condition, discarding");
+			else SocketedStandardExpansionCommon.LOGGER.warn("Invalid filter in " + this.getTypeName() + " Condition, discarding");
 		}
 		if(validFilters.isEmpty()) {
-			SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, no valid block filters");
+			SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, no valid block filters");
 			return false;
 		}
 		this.filters = validFilters;

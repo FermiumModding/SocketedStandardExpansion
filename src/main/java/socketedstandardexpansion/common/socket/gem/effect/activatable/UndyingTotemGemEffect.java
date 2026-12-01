@@ -13,7 +13,7 @@ import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
 import socketed.common.socket.gem.effect.activatable.CancelEventGemEffect;
 import socketed.common.socket.gem.effect.activatable.MultiEffectGemEffect;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 import socketedstandardexpansion.common.socket.gem.effect.activatable.activator.DeathTotemCheckActivator;
 
 import javax.annotation.Nullable;
@@ -52,7 +52,7 @@ public class UndyingTotemGemEffect extends ActivatableGemEffect {
 	public boolean validate() {
 		if(super.validate()) {
 			if(this.getActivator() instanceof DeathTotemCheckActivator) {
-				SocketedStandardExpansion.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, does not prevent death on its own, combine it with a " + CancelEventGemEffect.TYPE_NAME + " Effect in a " + MultiEffectGemEffect.TYPE_NAME + " Effect");
+				SocketedStandardExpansionCommon.LOGGER.warn("Possible invalid " + this.getTypeName() + " Effect, does not prevent death on its own, combine it with a " + CancelEventGemEffect.TYPE_NAME + " Effect in a " + MultiEffectGemEffect.TYPE_NAME + " Effect");
 			}
 			return true;
 		}

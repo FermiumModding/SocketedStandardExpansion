@@ -6,7 +6,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -70,9 +70,9 @@ public class TimeOfDayCondition extends GenericCondition {
 			this.endTime = this.preset.end;
 			return true;
 		}
-		if(this.startTime == null || this.endTime == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define Time or both Start Time and End Time");
-		else if(this.startTime < 0 || this.startTime > 24000 || this.endTime < 0 || this.endTime > 24000) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, start and end time must be between 0 and 24000");
-		else if(this.startTime.equals(this.endTime)) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, start and end time can not be the same");
+		if(this.startTime == null || this.endTime == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define Time or both Start Time and End Time");
+		else if(this.startTime < 0 || this.startTime > 24000 || this.endTime < 0 || this.endTime > 24000) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, start and end time must be between 0 and 24000");
+		else if(this.startTime.equals(this.endTime)) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, start and end time can not be the same");
 		else return true;
 		return false;
 	}

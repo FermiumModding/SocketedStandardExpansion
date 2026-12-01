@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.ComparingCondition;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -37,8 +37,8 @@ public class HealthPercentCondition extends ComparingCondition {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-			if (this.healthPercent == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define health percent");
-			else if (this.healthPercent < 0.0F || this.healthPercent > 1.0F) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, health percent must be between 0.0 and 1.0");
+			if (this.healthPercent == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define health percent");
+			else if (this.healthPercent < 0.0F || this.healthPercent > 1.0F) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, health percent must be between 0.0 and 1.0");
 			else return true;
 		}
 		return false;

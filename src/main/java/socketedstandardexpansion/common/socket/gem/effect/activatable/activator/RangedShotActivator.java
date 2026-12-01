@@ -21,7 +21,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 import socketed.api.socket.gem.effect.slot.SocketedSlotTypes;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 
@@ -77,7 +77,7 @@ public class RangedShotActivator extends GenericActivator {
 		if(this.minimumCharge == null) this.minimumCharge = 0.0F;
 
 		if(this.minimumCharge < 0 || this.minimumCharge > 1) {
-			SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Activator, minimum charge must be between 0.0 and 1.0");
+			SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Activator, minimum charge must be between 0.0 and 1.0");
 			return false;
 		}
 		return super.validate();

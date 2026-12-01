@@ -15,7 +15,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -84,7 +84,7 @@ public class LightningGemEffect extends ActivatableGemEffect {
 			if(this.damage == null) this.damage = 5.0F;
 			if(this.setsFire == null) this.setsFire = false;
 			if(this.naturalStrike == null) this.naturalStrike = false;
-			if(!Float.isFinite(this.damage) || this.damage < 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage can not be negative");
+			if(!Float.isFinite(this.damage) || this.damage < 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage can not be negative");
 			else return true;
 		}
 		return false;

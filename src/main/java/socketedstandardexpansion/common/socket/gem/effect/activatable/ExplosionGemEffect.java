@@ -10,7 +10,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -69,8 +69,8 @@ public class ExplosionGemEffect extends ActivatableGemEffect {
 			if(this.damagesTerrain == null) this.damagesTerrain = false;
 			if(this.causesFire == null) this.causesFire = false;
 
-			if(this.strength == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be defined");
-			else if(this.strength <= 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be positive");
+			if(this.strength == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be defined");
+			else if(this.strength <= 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, strength must be positive");
 			else return true;
 		}
 		return false;

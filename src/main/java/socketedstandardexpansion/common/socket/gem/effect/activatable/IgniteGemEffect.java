@@ -10,7 +10,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -50,8 +50,8 @@ public class IgniteGemEffect extends ActivatableGemEffect {
 	@Override
 	public boolean validate() {
 		if(super.validate()) {
-			if(this.duration == null) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, duration must be defined");
-			else if(this.duration < 1) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, duration can not be less than 1");
+			if(this.duration == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, duration must be defined");
+			else if(this.duration < 1) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, duration can not be less than 1");
 			else return true;
 		}
 		return false;

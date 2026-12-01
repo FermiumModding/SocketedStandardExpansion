@@ -15,7 +15,7 @@ import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
-import socketedstandardexpansion.SocketedStandardExpansion;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -78,9 +78,9 @@ public class HealGemEffect extends ActivatableGemEffect {
 			if(this.amount == null) this.amount = 0.0F;
 			if(this.damagePercent == null) this.damagePercent = 0.0F;
 
-			if(!Float.isFinite(this.amount) || this.amount < 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount can not be negative");
-			else if(!Float.isFinite(this.damagePercent) || this.damagePercent < 0 || this.damagePercent > 1) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage percent must be between 0.0 and 1.0");
-			else if(this.amount <= 0 && this.damagePercent <= 0) SocketedStandardExpansion.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount or damage percent must be above 0");
+			if(!Float.isFinite(this.amount) || this.amount < 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount can not be negative");
+			else if(!Float.isFinite(this.damagePercent) || this.damagePercent < 0 || this.damagePercent > 1) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, damage percent must be between 0.0 and 1.0");
+			else if(this.amount <= 0 && this.damagePercent <= 0) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Effect, amount or damage percent must be above 0");
 			else return true;
 		}
 		return false;

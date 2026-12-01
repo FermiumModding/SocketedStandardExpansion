@@ -8,7 +8,7 @@ public class SocketedStandardExpansionAddon implements ISocketedAddon {
 
     @Override
     public String getModId() {
-        return SocketedStandardExpansion.MODID;
+        return SocketedStandardExpansionCommon.MODID;
     }
 
     @Override
