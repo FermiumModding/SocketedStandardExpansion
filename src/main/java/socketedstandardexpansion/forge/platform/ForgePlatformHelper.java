@@ -18,7 +18,7 @@ import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
-import socketed.api.util.SocketedUtil;
+import socketed.api.util.ItemReference;
 import socketedstandardexpansion.platform.services.IPlatformHelper;
 
 import javax.annotation.Nullable;
@@ -35,7 +35,7 @@ public class ForgePlatformHelper implements IPlatformHelper {
 
         ItemStack tool = player.getHeldItemMainhand();
         if(EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0 && block.canSilkHarvest(world, pos, state, player)) {
-            ItemStack silkDrop = SocketedUtil.getStackForBlock(state);
+            ItemStack silkDrop = ItemReference.stackForBlock(state);
             return silkDrop.isEmpty() ? Collections.emptyList() : Collections.singletonList(silkDrop);
         }
         NonNullList<ItemStack> drops = NonNullList.create();

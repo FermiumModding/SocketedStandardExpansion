@@ -30,7 +30,14 @@ public class DimensionCondition extends GenericCondition {
 	public boolean testCondition(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
 		WorldProvider provider = effectTarget.world.provider;
 		if(this.dimensionId != null) return provider.getDimension() == this.dimensionId;
-		return provider.getDimensionType().getName().equals(this.dimensionName);
+		String name = provider.getDimensionType().getName();
+		return name.equals(this.dimensionName) || name.equals(getPath(this.dimensionName));
+	}
+
+	//Accepts namespaced ids such as minecraft:the_nether, dimension type names here have no namespace
+	private static String getPath(String name) {
+		int separator = name.indexOf(':');
+		return separator < 0 ? name : name.substring(separator + 1);
 	}
 
 	@Override
@@ -40,6 +47,7 @@ public class DimensionCondition extends GenericCondition {
 
 	/**
 	 * Dimension Id or Dimension Name: Required, Id is used if both are defined
+	 * Dimension Name can be namespaced such as minecraft:the_nether, prefer names as numeric ids do not exist in newer versions
 	 */
 	@Override
 	public boolean validate() {

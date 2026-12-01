@@ -8,7 +8,7 @@ import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.B
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 import socketed.api.socket.gem.filter.GenericFilter;
-import socketed.api.util.SocketedUtil;
+import socketed.api.util.ItemReference;
 import socketedstandardexpansion.SocketedStandardExpansionCommon;
 
 import javax.annotation.Nullable;
@@ -31,7 +31,7 @@ public class BlockCondition extends GenericCondition {
 	public boolean testCondition(@Nullable IEffectCallback callback, EntityPlayer playerSource, EntityLivingBase effectTarget) {
 		if(!(callback instanceof BlockBreakCallback)) return false;
 
-		ItemStack stack = SocketedUtil.getStackForBlock(((BlockBreakCallback)callback).getState());
+		ItemStack stack = ItemReference.stackForBlock(((BlockBreakCallback)callback).getState());
 		if(stack.isEmpty()) return false;
 		for(GenericFilter filter : this.filters) {
 			if(filter.matches(stack)) return true;
