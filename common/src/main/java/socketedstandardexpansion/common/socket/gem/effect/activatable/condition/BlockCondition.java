@@ -1,0 +1,68 @@
+package socketedstandardexpansion.common.socket.gem.effect.activatable.condition;
+
+import com.google.gson.annotations.SerializedName;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.BlockBreakCallback;
+import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
+import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
+import socketed.api.socket.gem.filter.GenericFilter;
+import socketed.api.util.ItemReference;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BlockCondition extends GenericCondition {
+
+	public static final String TYPE_NAME = "Block";
+
+	@SerializedName("Block Filters")
+	protected List<GenericFilter> filters;
+
+	public BlockCondition(List<GenericFilter> filters) {
+		super();
+		this.filters = filters;
+	}
+
+	@Override
+	public boolean testCondition(@Nullable IEffectCallback callback, Player playerSource, LivingEntity effectTarget) {
+		if(!(callback instanceof BlockBreakCallback)) return false;
+
+		ItemStack stack = ItemReference.stackForBlock(((BlockBreakCallback)callback).getState());
+		if(stack.isEmpty()) return false;
+		for(GenericFilter filter : this.filters) {
+			if(filter.matches(stack)) return true;
+		}
+		return false;
+	}
+
+	@Override
+	public String getTypeName() {
+		return TYPE_NAME;
+	}
+
+	/**
+	 * Block Filters: Required, at least one valid filter, invalid filters are discarded
+	 */
+	@Override
+	public boolean validate() {
+		if(this.filters == null || this.filters.isEmpty()) {
+			SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define at least one block filter");
+			return false;
+		}
+		List<GenericFilter> validFilters = new ArrayList<>();
+		for(GenericFilter filter : this.filters) {
+			if(filter != null && filter.validate()) validFilters.add(filter);
+			else SocketedStandardExpansionCommon.LOGGER.warn("Invalid filter in " + this.getTypeName() + " Condition, discarding");
+		}
+		if(validFilters.isEmpty()) {
+			SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, no valid block filters");
+			return false;
+		}
+		this.filters = validFilters;
+		return true;
+	}
+}

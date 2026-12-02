@@ -1,0 +1,43 @@
+package socketedstandardexpansion.common.socket.gem.effect.activatable.target;
+
+import net.minecraft.network.chat.Component;
+
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
+import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
+import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
+import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
+
+import javax.annotation.Nullable;
+
+public class MountTarget extends GenericTarget {
+
+	public static final String TYPE_NAME = "Mount";
+
+	public MountTarget(@Nullable GenericCondition condition) {
+		super(condition);
+	}
+
+	//Non-living mounts like boats and minecarts are ignored
+	@Override
+	public void affectTarget(ActivatableGemEffect effect, @Nullable IEffectCallback callback, Player playerSource, LivingEntity effectTarget) {
+		Entity mount = playerSource.getVehicle();
+		if(!(mount instanceof LivingEntity)) return;
+		LivingEntity livingMount = (LivingEntity) mount;
+		if(this.testCondition(callback, playerSource, livingMount)) {
+			effect.performEffect(callback, playerSource, livingMount);
+		}
+	}
+
+	@Override
+	public Component getTooltipComponent() {
+		return Component.translatable("socketed.tooltip.target.mount");
+	}
+
+	@Override
+	public String getTypeName() {
+		return TYPE_NAME;
+	}
+}

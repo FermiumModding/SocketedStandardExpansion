@@ -1,0 +1,97 @@
+package socketedstandardexpansion.common.socket.gem.effect.activatable.activator;
+
+import com.google.gson.annotations.SerializedName;
+import net.minecraft.network.chat.Component;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import socketed.api.common.effectscache.EffectsCacheHandler;
+import socketed.api.common.effectscache.IEffectsCache;
+import socketed.api.common.socketable.SocketableHandler;
+import socketed.api.common.socketable.ISocketable;
+import socketed.api.socket.gem.effect.GenericGemEffect;
+import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
+import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
+import socketedstandardexpansion.common.socket.gem.effect.activatable.callback.BlockBreakCallback;
+import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
+import socketed.api.socket.gem.effect.slot.SocketedSlotTypes;
+
+import javax.annotation.Nullable;
+
+public class BlockBreakActivator extends GenericActivator {
+
+	public static final String TYPE_NAME = "Block Break";
+
+	@SerializedName("Directly Activated")
+	protected Boolean directlyActivated;
+
+	public BlockBreakActivator(@Nullable GenericCondition condition, boolean directlyActivated) {
+		super(condition);
+		this.directlyActivated = directlyActivated;
+	}
+
+	/**
+	 * Called when a player breaks a block
+	 * @param effect the effect parent of this activator
+	 * @param callback the block break callback, allows conditions such as Block to check the block and effects to cancel the break
+	 * @param player the player that is the source of the effect and that is breaking the block
+	 * @param directlyActivated if the source of the effect is the tool breaking the block rather than the player's effect cache
+	 */
+	protected void attemptBlockBreakActivation(ActivatableGemEffect effect, BlockBreakCallback callback, Player player, boolean directlyActivated) {
+		if(directlyActivated != this.directlyActivated) return;
+		if(this.testCondition(callback, player, player)) {
+			effect.affectTargets(callback, player, player);
+		}
+	}
+
+	@Override
+	public Component getTooltipComponent() {
+		return Component.translatable("socketed.tooltip.activator.blockbreak");
+	}
+
+	@Override
+	public String getTypeName() {
+		return TYPE_NAME;
+	}
+
+	/**
+	 * Directly Activated: Optional, default false
+	 */
+	@Override
+	public boolean validate() {
+		if(this.directlyActivated == null) this.directlyActivated = false;
+		return super.validate();
+	}
+
+	/**
+	 * Handling for BlockBreakActivators, called when a player breaks a block
+	 */
+	public static void handleBlockBreak(BlockBreakCallback callback) {
+		Player player = callback.getPlayer();
+		if(player == null || player.level().isClientSide()) return;
+
+		//Handle cached effects
+		IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
+		if(cachedEffects != null) {
+			for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(BlockBreakActivator.class)) {
+				((BlockBreakActivator)effect.getActivator()).attemptBlockBreakActivation(effect, callback, player, false);
+			}
+		}
+
+		if(callback.isCancelled()) return;
+
+		//Handle direct activation effects from the tool breaking the block
+		ItemStack tool = player.getMainHandItem();
+		if(tool.isEmpty()) return;
+
+		ISocketable sockets = SocketableHandler.get(tool);
+		if(sockets == null) return;
+
+		for(GenericGemEffect effect : sockets.getAllActiveEffects(SocketedSlotTypes.MAINHAND)) {
+			if(effect instanceof ActivatableGemEffect && ((ActivatableGemEffect)effect).getActivator() instanceof BlockBreakActivator) {
+				BlockBreakActivator activator = (BlockBreakActivator)((ActivatableGemEffect)effect).getActivator();
+				activator.attemptBlockBreakActivation((ActivatableGemEffect)effect, callback, player, true);
+			}
+		}
+	}
+}

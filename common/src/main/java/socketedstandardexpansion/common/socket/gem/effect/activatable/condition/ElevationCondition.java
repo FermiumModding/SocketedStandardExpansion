@@ -1,0 +1,43 @@
+package socketedstandardexpansion.common.socket.gem.effect.activatable.condition;
+
+import com.google.gson.annotations.SerializedName;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
+import socketed.api.socket.gem.effect.activatable.condition.ComparingCondition;
+import socketedstandardexpansion.SocketedStandardExpansionCommon;
+
+import javax.annotation.Nullable;
+
+public class ElevationCondition extends ComparingCondition {
+
+	public static final String TYPE_NAME = "Elevation";
+
+	@SerializedName("Y Level")
+	protected final Integer yLvl;
+
+	public ElevationCondition(int yLvl, ConditionComparisonType comparisonType, boolean checkForPlayer) {
+		super(comparisonType, checkForPlayer);
+		this.yLvl = yLvl;
+	}
+	
+	@Override
+	public boolean testCondition(@Nullable IEffectCallback callback, Player playerSource, LivingEntity effectTarget) {
+		int currYLvl = determineAffectedEntity(playerSource, effectTarget).blockPosition().getY();
+		return comparisonType.test(currYLvl, this.yLvl);
+	}
+	
+	@Override
+	public String getTypeName() {
+		return TYPE_NAME;
+	}
+	
+	@Override
+	public boolean validate() {
+		if(super.validate()) {
+            if (this.yLvl == null) SocketedStandardExpansionCommon.LOGGER.warn("Invalid " + this.getTypeName() + " Condition, must define y level");
+            else return true;
+		}
+		return false;
+	}
+}
