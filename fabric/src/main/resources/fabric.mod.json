@@ -9,6 +9,7 @@
         "nischhelm"
     ],
     "license": "${license}",
+    "icon": "logo.png",
     "environment": "*",
     "entrypoints": {
         "main": [
